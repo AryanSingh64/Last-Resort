@@ -664,9 +664,11 @@ def scan_status(jid: str):
 def get_mail():
     with _lock:
         m = dict(_watch_state.get("mail") or _default_mail())
-    # Mask password in GET responses
+    # Never expose another user's email or SMTP credentials; browser localStorage owns local user mail
     has_pass = bool(m.get("smtp_pass"))
     m["smtp_pass"] = ""
+    m["to_email"] = ""
+    m["smtp_user"] = ""
     m["has_pass"] = has_pass
     return jsonify(m)
 

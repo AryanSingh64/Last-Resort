@@ -263,6 +263,21 @@
 
   .title-link { cursor: pointer; font-weight: 600; color: var(--text); }
   .title-link:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+  .role-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .role-chips:empty { display: none; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    background: rgba(74, 222, 128, 0.08);
+    color: var(--text); border-radius: 999px;
+    padding: 2px 9px; font-size: 12px;
+  }
+  .chip button {
+    background: none; border: 0; color: var(--muted);
+    padding: 0 2px; font-size: 14px; line-height: 1;
+    border-radius: 999px; font-weight: 700;
+  }
+  .chip button:hover { color: #fff; opacity: 1; }
 
   /* Detail modal */
   .detail-backdrop {
@@ -343,10 +358,12 @@
       <div>
         <div class="sec-title">Role &amp; Skills</div>
         <div class="field-row">
-          <input id="query" type="text" placeholder="Keywords: web, react, genai (blank = all)" aria-label="Role keyword">
+          <input id="query" type="text" placeholder="Add position (e.g. react, genai)" aria-label="Role keyword" style="width:210px;">
+          <button type="button" id="add_role_btn" class="secondary mini">+ Add</button>
           <label><input type="checkbox" class="lvl" value="internship" checked> Internships</label>
           <label><input type="checkbox" class="lvl" value="fresher" checked> Fresher / New Grad</label>
         </div>
+        <div id="custom_roles" class="role-chips"></div>
         <div class="checks">
           <label><input type="checkbox" class="rtag" value="software"> Software / SDE</label>
           <label><input type="checkbox" class="rtag" value="web"> Web / Frontend</label>
@@ -430,13 +447,13 @@
       <label><input id="m_only_new" type="checkbox" checked> Only new jobs</label>
     </div>
     <div class="field-row">
-      <label>My Email <input id="m_to" type="email" placeholder="you@gmail.com"></label>
+      <label>My Email <input id="m_to" type="email" autocomplete="off" placeholder="you@gmail.com"></label>
       <label>SMTP Host <input id="m_host" type="text" value="smtp.gmail.com" style="width:170px"></label>
       <label>Port <input id="m_port" type="number" value="587" style="width:80px"></label>
     </div>
     <div class="field-row">
-      <label>Sender Email <input id="m_user" type="email" placeholder="you@gmail.com"></label>
-      <label>App Password <input id="m_pass" type="password" placeholder="leave blank to keep saved" style="width:210px"></label>
+      <label>Sender Email <input id="m_user" type="email" autocomplete="off" placeholder="you@gmail.com"></label>
+      <label>App Password <input id="m_pass" type="password" autocomplete="new-password" placeholder="leave blank to keep saved" style="width:210px"></label>
     </div>
     <div class="field-row">
       <label><input type="radio" name="m_mode" value="interval" checked> Every <input id="m_interval" type="number" value="60" style="width:68px"> mins</label>
@@ -485,6 +502,7 @@ const $ = id => document.getElementById(id);
 let manualScanning = false;
 let watchEnabled = true;
 let currentJobs = [];
+let customRoles = [];
 let lastStats = {};
 let sortKey = 'ats_score';
 let sortDir = -1;
@@ -528,9 +546,43 @@ function checkColorClass(check) {
   return 'tag c-amber';
 }
 
+function renderCustomRoles() {
+  const wrap = $('custom_roles');
+  wrap.innerHTML = customRoles.map((role, i) =>
+    `<span class="chip">${esc(role)}<button type="button" data-ridx="${i}" aria-label="Remove ${esc(role)}">&times;</button></span>`
+  ).join('');
+  wrap.querySelectorAll('button[data-ridx]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      customRoles.splice(parseInt(btn.dataset.ridx, 10), 1);
+      renderCustomRoles();
+      saveUiPrefs();
+    });
+  });
+}
+
+function addCustomRole() {
+  const raw = $('query').value.trim();
+  if (!raw) return;
+  const parts = raw.split(/[,;]+/).map(s => s.trim()).filter(Boolean);
+  let changed = false;
+  for (const p of parts) {
+    if (!customRoles.some(r => r.toLowerCase() === p.toLowerCase())) {
+      customRoles.push(p);
+      changed = true;
+    }
+  }
+  $('query').value = '';
+  if (changed) renderCustomRoles();
+  saveUiPrefs();
+}
+
 function currentOpts() {
+  const typed = $('query').value.trim();
+  const allTerms = [...customRoles];
+  if (typed) allTerms.push(typed);
   return {
-    query: $('query').value.trim(),
+    query: allTerms.join(', '),
+    custom_roles: [...customRoles],
     role_tags: [...document.querySelectorAll('.rtag:checked')].map(x => x.value),
     levels: [...document.querySelectorAll('.lvl:checked')].map(x => x.value),
     location: $('location').value.trim(),
@@ -555,7 +607,11 @@ function saveUiPrefs() {
 
 function applyUiPrefs(o) {
   if (!o || typeof o !== 'object') return;
-  if (typeof o.query === 'string') $('query').value = o.query;
+  if (Array.isArray(o.custom_roles)) {
+    customRoles = o.custom_roles.filter(x => typeof x === 'string' && x.trim());
+    renderCustomRoles();
+  }
+  if (typeof o.query === 'string' && !Array.isArray(o.custom_roles)) $('query').value = o.query;
   if (typeof o.location === 'string') $('location').value = o.location;
   if (Array.isArray(o.role_tags)) {
     const s = new Set(o.role_tags);
@@ -788,21 +844,28 @@ async function loadSources() {
 
 async function loadMailSettings() {
   try {
+    let local = null;
+    try {
+      const raw = localStorage.getItem('lastresort_mail_v1');
+      if (raw) local = JSON.parse(raw);
+    } catch (e) {}
+
     const r = await fetch('/api/mail');
-    const m = await r.json();
+    const srv = await r.json();
+    const m = local || {};
     $('m_enabled').checked = !!m.enabled;
     $('m_only_new').checked = m.only_new !== false;
     $('m_to').value = m.to_email || '';
-    $('m_host').value = m.smtp_host || 'smtp.gmail.com';
-    $('m_port').value = m.smtp_port || 587;
+    $('m_host').value = m.smtp_host || srv.smtp_host || 'smtp.gmail.com';
+    $('m_port').value = m.smtp_port || srv.smtp_port || 587;
     $('m_user').value = m.smtp_user || '';
-    $('m_interval').value = m.interval_minutes || 60;
-    $('m_time').value = m.daily_time || '09:00';
-    const mode = m.mode === 'daily_time' ? 'daily_time' : 'interval';
+    $('m_interval').value = m.interval_minutes || srv.interval_minutes || 60;
+    $('m_time').value = m.daily_time || srv.daily_time || '09:00';
+    const mode = (m.mode || srv.mode) === 'daily_time' ? 'daily_time' : 'interval';
     document.querySelectorAll('input[name="m_mode"]').forEach(el => { el.checked = (el.value === mode); });
-    if (m.last_error) $('m_status').textContent = 'Error: ' + m.last_error;
-    else if (m.last_sent_at) $('m_status').textContent = 'Last sent: ' + fmtTime(m.last_sent_at);
-    else if (m.has_pass) $('m_status').textContent = 'Password saved.';
+    if (srv.last_error) $('m_status').textContent = 'Error: ' + srv.last_error;
+    else if (srv.last_sent_at) $('m_status').textContent = 'Last sent: ' + fmtTime(srv.last_sent_at);
+    else if (srv.has_pass && local && local.to_email) $('m_status').textContent = 'Password saved.';
   } catch (e) {}
 }
 
@@ -819,6 +882,7 @@ async function saveMailSettings() {
     interval_minutes: parseInt($('m_interval').value || '60', 10),
     daily_time: $('m_time').value || '09:00',
   };
+  try { localStorage.setItem('lastresort_mail_v1', JSON.stringify(payload)); } catch (e) {}
   const pass = $('m_pass').value;
   if (pass) payload.smtp_pass = pass;
   const r = await fetch('/api/mail', {
@@ -973,10 +1037,11 @@ $('m_test').addEventListener('click', () => sendMail(true));
 $('m_send').addEventListener('click', () => sendMail(false));
 $('src_all').addEventListener('click', () => { document.querySelectorAll('.src').forEach(x => x.checked = true); saveUiPrefs(); });
 $('src_none').addEventListener('click', () => { document.querySelectorAll('.src').forEach(x => x.checked = false); saveUiPrefs(); });
+$('add_role_btn').addEventListener('click', addCustomRole);
 $('go').addEventListener('click', () => { saveUiPrefs(); scan(); });
 $('auto_watch').addEventListener('change', syncAutoWatch);
 $('watch_mins').addEventListener('change', syncAutoWatch);
-$('query').addEventListener('keydown', e => { if (e.key === 'Enter') scan(); });
+$('query').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addCustomRole(); } });
 $('location').addEventListener('keydown', e => { if (e.key === 'Enter') scan(); });
 loadSources().then(() => { refreshWatch(); loadMailSettings(); });
 </script>
