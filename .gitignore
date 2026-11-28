@@ -1,0 +1,15 @@
+.venv/
+.agents/
+skills-lock.json
+__pycache__/
+*.pyc
+*.log
+.env
+.DS_Store
+data/jobs.json
+data/watch_state.json
+data/reputation_cache.json
+data/source_status.json
+data/source_status.md
+data/source_status_*.json
+data/source_status_*.md

@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-11-28T13:33:18Z",
+  "reconciled_count": 14,
+  "companies": [
+    {
+      "name": "CloudSEK",
+      "old_careers_url": "https://jobs.ashbyhq.com/cloudsek",
+      "hq": "Bangalore",
+      "domain": "cybersecurity/AI",
+      "verified_boards": [
+        {
+          "board": "cloudsek",
+          "ats": "greenhouse",
+          "careers_url": "https://job-boards.greenhouse.io/cloudsek",
+          "jobs": 18
+        }
+      ]
+    },
+    {
+      "name": "Freshworks",
+      "old_careers_url": "https://job-boards.greenhouse.io/freshworks",
+      "hq": "Chennai",
+      "domain": "SaaS/CRM",
+      "verified_boards": [
+        {
+          "board": "freshworks",
+          "ats": "smartrecruiters",
+          "careers_url": "https://careers.smartrecruiters.com/freshworks",
+          "jobs": 120
+        }
+      ]
+    },
+    {
+      "name": "Groww",
+      "old_careers_url": "https://jobs.lever.co/growwapp",
+      "hq": "Bangalore",
+      "domain": "fintech/investment",
+      "verified_boards": [
+        {
+          "board": "groww",
+          "ats": "greenhouse",
+          "careers_url": "https://job-boards.eu.greenhouse.io/groww",
+          "jobs": 9
+        }
+      ]
+    },
+    {
+      "name": "Innovaccer",
+      "old_careers_url": "https://job-boards.greenhouse.io/innovaccer",
+      "hq": "Noida",
+      "domain": "health tech",
+      "verified_boards": [
+        {
+          "board": "innovaccer-analytics",
+          "ats": "workable",
+          "careers_url": "https://apply.workable.com/innovaccer-analytics",
+          "jobs": 94
+        }
+      ]
+    },
+    {
+      "name": "ixigo",
+      "old_careers_url": "https://jobs.lever.co/ixigo",
+      "hq": "Gurgaon",
+      "domain": "travel tech",
+      "verified_boards": [
+        {
+          "board": "ixigo",
+          "ats": "smartrecruiters",
+          "careers_url": "https://careers.smartrecruiters.com/ixigo",
+          "jobs": 8
+        }
+      ]
+    },
+    {
+      "name": "Kredivo",
+      "old_careers_url": "https://jobs.ashbyhq.com/kredivo",
+      "hq": "Bangalore",
+      "domain": "BNPL",
+      "verified_boards": [
+        {
+          "board": "kredivo-group",
+          "ats": "breezy",
+          "careers_url": "https://kredivo-group.breezy.hr",
+          "jobs": 71
+        }
+      ]
+    },
+    {
+      "name": "Lenskart",
+      "old_careers_url": "https://job-boards.greenhouse.io/lenskart",
+      "hq": "Delhi",
+      "domain": "ecommerce/D2C",
+      "verified_boards": [
+        {
+          "board": "lenskartcareers",
+          "ats": "recruitee",
+          "careers_url": "https://lenskartcareers.recruitee.com",
+          "jobs": 87
+        }
+      ]
+    },
+    {
+      "name": "Observe.AI",
+      "old_careers_url": "https://jobs.ashbyhq.com/observeai",
+      "hq": "Bangalore",
+      "domain": "AI/contact center",
+      "verified_boards": [
+        {
+          "board": "observeai",
+          "ats": "greenhouse",
+          "careers_url": "https://job-boards.greenhouse.io/observeai",
+          "jobs": 10
+        }
+      ]
+    },
+    {
+      "name": "Open Financial",
+      "old_careers_url": "https://job-boards.greenhouse.io/open-financial",
+      "hq": "Bangalore",
+      "domain": "neobank/B2B",
+      "verified_boards": [
+        {
+          "board": "o-p-e-n",
+          "ats": "lever",
+          "careers_url": "https://jobs.lever.co/o-p-e-n",
+          "jobs": 11
+        }
+      ]
+    },
+    {
+      "name": "Sprinto",
+      "old_careers_url": "https://jobs.ashbyhq.com/sprinto",
+      "hq": "Bangalore",
+      "domain": "compliance SaaS",
+      "verified_boards": [
+        {
+          "board": "Sprinto",
+          "ats": "lever",
+          "careers_url": "https://jobs.lever.co/Sprinto",
+          "jobs": 29
+        }
+      ]
+    },
+    {
+      "name": "Tiger Analytics",
+      "old_careers_url": "https://job-boards.greenhouse.io/tigeranalytics",
+      "hq": "Chennai",
+      "domain": "analytics consulting",
+      "verified_boards": [
+        {
+          "board": "tiger-analytics",
+          "ats": "workable",
+          "careers_url": "https://apply.workable.com/tiger-analytics",
+          "jobs": 236
+        }
+      ]
+    },
+    {
+      "name": "Turtlemint",
+      "old_careers_url": "https://jobs.ashbyhq.com/turtlemint",
+      "hq": "Mumbai",
+      "domain": "insurtech",
+      "verified_boards": [
+        {
+          "board": "Turtlemint",
+          "ats": "smartrecruiters",
+          "careers_url": "https://careers.smartrecruiters.com/Turtlemint",
+          "jobs": 1
+        }
+      ]
+    },
+    {
+      "name": "WNS Global Services",
+      "old_careers_url": "https://jobs.ashbyhq.com/wns",
+      "hq": "Mumbai",
+      "domain": "analytics/BPO",
+      "verified_boards": [
+        {
+          "board": "WNSGlobalServices144",
+          "ats": "smartrecruiters",
+          "careers_url": "https://careers.smartrecruiters.com/WNSGlobalServices144",
+          "jobs": 364
+        }
+      ]
+    },
+    {
+      "name": "Zenoti",
+      "old_careers_url": "https://jobs.lever.co/zenoti",
+      "hq": "Hyderabad",
+      "domain": "SaaS/wellness",
+      "verified_boards": [
+        {
+          "board": "zenoti",
+          "ats": "greenhouse",
+          "careers_url": "https://job-boards.greenhouse.io/zenoti",
+          "jobs": 49
+        }
+      ]
+    }
+  ]
+}

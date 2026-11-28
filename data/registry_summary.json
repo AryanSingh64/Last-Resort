@@ -1,0 +1,37 @@
+{
+  "total_companies": 43142,
+  "india_companies": 328,
+  "by_source": {
+    "career-ops": 42842,
+    "career-ops-india": 255,
+    "mass-recruiters": 47
+  },
+  "by_ats": {
+    "greenhouse": 6302,
+    "join": 6206,
+    "personio": 4040,
+    "ashby": 3916,
+    "workday": 3475,
+    "workable": 3184,
+    "jazzhr": 3087,
+    "teamtailor": 2698,
+    "lever": 2073,
+    "recruitee": 1958,
+    "breezy": 1754,
+    "smartrecruiters": 1577,
+    "applicantpro": 1272,
+    "pinpoint": 843,
+    "rippling": 345,
+    "homerun": 283,
+    "custom": 47,
+    "successfactors": 40,
+    "phenom": 26,
+    "oraclecloud": 16
+  },
+  "by_category": {
+    "global": 42814,
+    "india-curated": 255,
+    "india-mass-recruiter": 47,
+    "india-global-registry": 26
+  }
+}

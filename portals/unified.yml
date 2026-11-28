@@ -1,0 +1,168 @@
+# ============================================================================
+# career-ops-unified / portals/unified.yml
+# ----------------------------------------------------------------------------
+# One merged source map assembled from all three repositories:
+#
+#   career-ops-india  -> ATS board list (portals/india.yml), 5-tier scraper
+#                        (engine/aggregator.py: ATS, aggregator APIs, RSS,
+#                        JobSpy, stealth scrapers) and the India-specific
+#                        pipeline commands.
+#   career-ops        -> employers/boards/*.ndjson (43k ATS boards, 19 ATS)
+#                        + providers/ (ATS readers) + this portals.yml shape.
+#   ai-job-search     -> portal-CLI model + site: search strategy
+#                        (.claude/skills/job-scraper/search-queries.md).
+#
+# The machine-readable company registry lives in data/companies.ndjson.
+# Live-verified India boards live in data/india_live_sources.json.
+# ============================================================================
+
+meta:
+  name: career-ops-unified
+  version: "1.0.0"
+  generated_from:
+    - https://github.com/AnojSKunte/career-ops-india
+    - https://github.com/ai-job-search-dev/ai-job-search
+    - https://github.com/career-ops-hq/career-ops
+
+# ----------------------------------------------------------------------------
+# 1. ATS boards (zero-ban-risk public JSON APIs). Full list: data/companies.ndjson
+#    Verified-live India subset: data/india_live_sources.json
+# ----------------------------------------------------------------------------
+ats_boards:
+  registry: data/companies.ndjson
+  india_verified: data/india_live_sources.json
+  supported_ats:
+    # confirmed healthy by scripts/test_sources.py
+    - greenhouse
+    - lever
+    - ashby
+    - workable
+    - smartrecruiters
+    - recruitee
+    - breezy
+    - pinpoint
+    - personio
+    # reachable but requires richer headers / HTML parsing
+    - teamtailor
+    - jazzhr
+    - join
+    - rippling
+    - applicantpro
+    # needs a real browser session (403 to plain HTTP)
+    - workday
+    - successfactors
+    - oraclecloud
+    - phenom
+
+# ----------------------------------------------------------------------------
+# 2. Free aggregator APIs (from career-ops-india Tier 2 — zero ban risk)
+# ----------------------------------------------------------------------------
+aggregator_apis:
+  - name: remotive
+    url: https://remotive.com/api/remote-jobs
+    notes: remote tech roles, JSON, no key
+  - name: arbeitnow
+    url: https://www.arbeitnow.com/api/job-board-api
+    notes: EU/DACH-heavy, JSON, no key
+  - name: adzuna
+    url: https://api.adzuna.com/v1/api/jobs/in/search/1
+    notes: India country code "in"; needs free app_id/app_key
+  - name: themuse
+    url: https://www.themuse.com/api/public/jobs
+    notes: public JSON, no key
+
+# ----------------------------------------------------------------------------
+# 3. RSS feeds (career-ops-india Tier 3 — zero ban risk)
+# ----------------------------------------------------------------------------
+rss_feeds:
+  - https://weworkremotely.com/categories/remote-programming-jobs.rss
+  - https://remoteok.com/remote-jobs.rss
+  - https://himalayas.app/jobs/rss
+  - https://remotive.com/remote-jobs/feed
+
+# ----------------------------------------------------------------------------
+# 4. Multi-board / stealth scrapers (career-ops-india Tier 4-5 + ai-job-search)
+#    Higher ban risk — use sparingly, personal use only.
+# ----------------------------------------------------------------------------
+multi_board:
+  - name: linkedin
+    risk: moderate
+    method: jobspy / portal-cli (community-portals linkedin-search)
+  - name: indeed
+    risk: moderate
+    method: jobspy
+  - name: glassdoor
+    risk: moderate
+    method: jobspy
+  - name: naukri
+    risk: high
+    method: camoufox stealth (career-ops-india scrapers/naukri_stealth.py) or jobspy
+  - name: google_jobs
+    risk: moderate
+    method: jobspy
+  - name: instahyre
+    risk: moderate
+    method: puppeteer (career-ops-india scripts/instahyre.mjs)
+  - name: cutshort
+    risk: moderate
+    method: puppeteer (career-ops-india scripts/cutshort.mjs)
+  - name: wellfound
+    risk: moderate
+    method: puppeteer (career-ops-india scripts/wellfound.mjs)
+
+# ----------------------------------------------------------------------------
+# 5. India mass recruiters / off-campus (custom portals — manual apply)
+#    Full data: data/mass_recruiters.json  (rendered: data/INDIA_SOURCES.md)
+# ----------------------------------------------------------------------------
+india_mass_recruiters:
+  note: >
+    Bulk-fresher and service companies. Most run bespoke portals that are not
+    machine-readable, so they are listed for manual / assisted apply. A few
+    (WNS, Freshworks, Tiger Analytics, Innovaccer) also expose a standard ATS
+    board and are machine-scanned.
+  data: data/mass_recruiters.json
+
+# ----------------------------------------------------------------------------
+# 6. Search strategy (from ai-job-search search-queries.md, tuned for India)
+#    Used by the WebSearch fallback and by portal CLIs.
+# ----------------------------------------------------------------------------
+search_queries:
+  priority_1_data_analytics:
+    plain_terms:
+      - data analyst
+      - business analyst
+      - data engineer
+      - analytics engineer
+      - power bi
+      - sql
+    site_queries:
+      - site:linkedin.com/jobs "data analyst" India
+      - site:naukri.com "data analyst" Bengaluru
+      - site:instahyre.com "data analyst"
+      - site:cutshort.io "data analyst"
+  priority_2_product:
+    plain_terms:
+      - product analyst
+      - associate product manager
+      - product manager
+    site_queries:
+      - site:linkedin.com/jobs "product analyst" India
+      - site:wellfound.com "product manager" India
+  priority_3_software:
+    plain_terms:
+      - software engineer
+      - backend engineer
+      - frontend engineer
+      - full stack developer
+    site_queries:
+      - site:linkedin.com/jobs "software engineer" India
+      - site:naukri.com "software engineer" fresher
+  fresher_off_campus:
+    plain_terms:
+      - fresher
+      - trainee
+      - graduate engineer trainee
+      - GET
+    site_queries:
+      - site:naukri.com fresher "off campus" India
+      - site:linkedin.com/jobs "graduate engineer trainee" India

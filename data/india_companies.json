@@ -1,0 +1,6874 @@
+{
+  "count": 328,
+  "companies": [
+    {
+      "name": "5Paisa Capital",
+      "ats": "lever",
+      "board": "5paisa",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/5paisa",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "discount broking",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:5paisa-capital"
+    },
+    {
+      "name": "Absolutdata",
+      "ats": "greenhouse",
+      "board": "absolutdata",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/absolutdata",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "analytics consulting",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:absolutdata"
+    },
+    {
+      "name": "Acko",
+      "ats": "ashby",
+      "board": "acko",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/acko",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "insurtech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:acko"
+    },
+    {
+      "name": "Agnikul Cosmos",
+      "ats": "ashby",
+      "board": "agnikul",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/agnikul",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "space tech",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:agnikul-cosmos"
+    },
+    {
+      "name": "Airmeet",
+      "ats": "ashby",
+      "board": "airmeet",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/airmeet",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "virtual events SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:airmeet"
+    },
+    {
+      "name": "Analytics Quotient",
+      "ats": "ashby",
+      "board": "analyticsquotient",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/analyticsquotient",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "analytics consulting",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:analytics-quotient"
+    },
+    {
+      "name": "Angel One",
+      "ats": "lever",
+      "board": "angelone",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/angelone",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "stockbroking/fintech",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:angel-one"
+    },
+    {
+      "name": "Apna",
+      "ats": "ashby",
+      "board": "apna-com",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/apna-com",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "job platform/blue-collar",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:apna"
+    },
+    {
+      "name": "Apollo 24/7",
+      "ats": "lever",
+      "board": "apollo247",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/apollo247",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "healthtech",
+      "hq": "Hyderabad",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:apollo-24-7"
+    },
+    {
+      "name": "Artivatic Data Labs",
+      "ats": "ashby",
+      "board": "artivatic",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/artivatic",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "AI/insurance analytics",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:artivatic-data-labs"
+    },
+    {
+      "name": "Artoo",
+      "ats": "greenhouse",
+      "board": "artoo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/artoo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/lending",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:artoo"
+    },
+    {
+      "name": "Arya.ai",
+      "ats": "greenhouse",
+      "board": "arya-ai",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/arya-ai",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "AI/fintech",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:arya-ai"
+    },
+    {
+      "name": "Aster DM Healthcare",
+      "ats": "lever",
+      "board": "asterdm",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/asterdm",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "healthcare",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:aster-dm-healthcare"
+    },
+    {
+      "name": "Ather Energy",
+      "ats": "ashby",
+      "board": "atherenergy",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/atherenergy",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "EV/clean energy",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:ather-energy"
+    },
+    {
+      "name": "Avaamo",
+      "ats": "ashby",
+      "board": "avaamo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/avaamo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "conversational AI",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:avaamo"
+    },
+    {
+      "name": "Avail Finance",
+      "ats": "greenhouse",
+      "board": "availfinance",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/availfinance",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/blue-collar",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:avail-finance"
+    },
+    {
+      "name": "Awfis",
+      "ats": "ashby",
+      "board": "awfis",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/awfis",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "co-working/proptech",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:awfis"
+    },
+    {
+      "name": "Axtria",
+      "ats": "greenhouse",
+      "board": "axtria",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/axtria",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "analytics/pharma",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:axtria"
+    },
+    {
+      "name": "BetterPlace",
+      "ats": "ashby",
+      "board": "betterplace",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/betterplace",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "blue-collar HR tech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:betterplace"
+    },
+    {
+      "name": "BharatPe",
+      "ats": "greenhouse",
+      "board": "bharatpe",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/bharatpe",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "fintech",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:bharatpe"
+    },
+    {
+      "name": "Bijak",
+      "ats": "ashby",
+      "board": "bijak",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/bijak",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "agritech/B2B",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:bijak"
+    },
+    {
+      "name": "Bizongo",
+      "ats": "lever",
+      "board": "bizongo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/bizongo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "B2B packaging/supply",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:bizongo"
+    },
+    {
+      "name": "BlackBuck",
+      "ats": "lever",
+      "board": "blackbuck",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/blackbuck",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "trucking/logistics",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:blackbuck"
+    },
+    {
+      "name": "Blinkit",
+      "ats": "ashby",
+      "board": "blinkit",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/blinkit",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "quick commerce",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:blinkit"
+    },
+    {
+      "name": "Blowhorn",
+      "ats": "lever",
+      "board": "blowhorn",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/blowhorn",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "intra-city logistics",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:blowhorn"
+    },
+    {
+      "name": "boAt (Imagine Marketing)",
+      "ats": "ashby",
+      "board": "imaginemarketingltd",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/imaginemarketingltd",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "D2C/consumer electronics",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:boat-imagine-marketing"
+    },
+    {
+      "name": "Bounce",
+      "ats": "ashby",
+      "board": "Bounce",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/Bounce",
+      "website": "bounce.com",
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops",
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "hq": "Bangalore",
+      "tier": "2",
+      "domain": "micro-mobility",
+      "id": "ashby:bounce"
+    },
+    {
+      "name": "BRIDGEi2i Analytics",
+      "ats": "ashby",
+      "board": "bridgei2i",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/bridgei2i",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "analytics consulting",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:bridgei2i-analytics"
+    },
+    {
+      "name": "BrowserStack",
+      "ats": "greenhouse",
+      "board": "browserstack",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/browserstack",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "devtools",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:browserstack"
+    },
+    {
+      "name": "Capillary Technologies",
+      "ats": "ashby",
+      "board": "capillary",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/capillary",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "loyalty/SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:capillary-technologies"
+    },
+    {
+      "name": "Cars24",
+      "ats": "ashby",
+      "board": "cars24",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/cars24",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "used-car marketplace",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:cars24"
+    },
+    {
+      "name": "Cashfree",
+      "ats": "greenhouse",
+      "board": "cashfree",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/cashfree",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/payments",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:cashfree"
+    },
+    {
+      "name": "Chargebee",
+      "ats": "greenhouse",
+      "board": "chargebee",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/chargebee",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "SaaS/billing",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:chargebee"
+    },
+    {
+      "name": "Classmate (ITC)",
+      "ats": "ashby",
+      "board": "itc-classmate",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/itc-classmate",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "stationery/consumer",
+      "hq": "Kolkata",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:classmate-itc"
+    },
+    {
+      "name": "Classplus",
+      "ats": "greenhouse",
+      "board": "classplus",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/classplus",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "edtech/B2B",
+      "hq": "Noida",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:classplus"
+    },
+    {
+      "name": "Clevertap",
+      "ats": "greenhouse",
+      "board": "clevertap",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/clevertap",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "analytics SaaS",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:clevertap"
+    },
+    {
+      "name": "Climes",
+      "ats": "lever",
+      "board": "climes",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/climes",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "climate fintech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:climes"
+    },
+    {
+      "name": "CloudSEK",
+      "ats": "ashby",
+      "board": "cloudsek",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/cloudsek",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "cybersecurity/AI",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:cloudsek"
+    },
+    {
+      "name": "Country Delight",
+      "ats": "lever",
+      "board": "countrydelight",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/countrydelight",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "D2C/dairy",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:country-delight"
+    },
+    {
+      "name": "Coverfox",
+      "ats": "lever",
+      "board": "coverfox",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/coverfox",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "insurtech/aggregator",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:coverfox"
+    },
+    {
+      "name": "Crayon Data",
+      "ats": "ashby",
+      "board": "crayondata",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/crayondata",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "AI/personalization analytics",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:crayon-data"
+    },
+    {
+      "name": "CRED",
+      "ats": "lever",
+      "board": "cred",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/cred",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "fintech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:cred"
+    },
+    {
+      "name": "Cred Avenue",
+      "ats": "greenhouse",
+      "board": "credavenue",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/credavenue",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/debt",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:cred-avenue"
+    },
+    {
+      "name": "Credgenics",
+      "ats": "ashby",
+      "board": "credgenics",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/credgenics",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/collections",
+      "hq": "Noida",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:credgenics"
+    },
+    {
+      "name": "Cuemath",
+      "ats": "ashby",
+      "board": "cuemath",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/cuemath",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "edtech/math",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:cuemath"
+    },
+    {
+      "name": "Cure.fit",
+      "ats": "lever",
+      "board": "curefit",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/curefit",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fitness/health",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:cure-fit"
+    },
+    {
+      "name": "Darwinbox",
+      "ats": "greenhouse",
+      "board": "darwinbox",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/darwinbox",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "HR tech",
+      "hq": "Hyderabad",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:darwinbox"
+    },
+    {
+      "name": "DataWeave",
+      "ats": "greenhouse",
+      "board": "dataweave",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/dataweave",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "retail analytics",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:dataweave"
+    },
+    {
+      "name": "DealShare",
+      "ats": "ashby",
+      "board": "dealshare",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/dealshare",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "social commerce",
+      "hq": "Jaipur",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:dealshare"
+    },
+    {
+      "name": "DeHaat",
+      "ats": "ashby",
+      "board": "dehaat",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/dehaat",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "agritech",
+      "hq": "Patna/Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:dehaat"
+    },
+    {
+      "name": "Delhivery",
+      "ats": "lever",
+      "board": "delhivery",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/delhivery",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "logistics",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:delhivery"
+    },
+    {
+      "name": "Digit Insurance",
+      "ats": "ashby",
+      "board": "digit",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/digit",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "insurtech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:digit-insurance"
+    },
+    {
+      "name": "Droom",
+      "ats": "ashby",
+      "board": "droom",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/droom",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "vehicle marketplace",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:droom"
+    },
+    {
+      "name": "Druva",
+      "ats": "greenhouse",
+      "board": "druva",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/druva",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "cloud/data",
+      "hq": "Pune",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:druva"
+    },
+    {
+      "name": "Dunzo",
+      "ats": "greenhouse",
+      "board": "dunzo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/dunzo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "quick commerce",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:dunzo"
+    },
+    {
+      "name": "EaseMyTrip",
+      "ats": "lever",
+      "board": "easemytrip",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/easemytrip",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "travel tech",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:easemytrip"
+    },
+    {
+      "name": "Eat Club",
+      "ats": "lever",
+      "board": "eatclub",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/eatclub",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "B2B food",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:eat-club"
+    },
+    {
+      "name": "Edelweiss Financial Services",
+      "ats": "lever",
+      "board": "edelweiss",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/edelweiss",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "BFSI/wealth",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:edelweiss-financial-services"
+    },
+    {
+      "name": "Eka Plus",
+      "ats": "greenhouse",
+      "board": "ekaplus",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/ekaplus",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "wellness SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:eka-plus"
+    },
+    {
+      "name": "Eka Software",
+      "ats": "lever",
+      "board": "eka",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/eka",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "commodity SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:eka-software"
+    },
+    {
+      "name": "ElasticRun",
+      "ats": "greenhouse",
+      "board": "elasticrun",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/elasticrun",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "B2B distribution",
+      "hq": "Pune",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:elasticrun"
+    },
+    {
+      "name": "Eruditus",
+      "ats": "ashby",
+      "board": "eruditus",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/eruditus",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "executive edtech",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:eruditus"
+    },
+    {
+      "name": "Euler Motors",
+      "ats": "lever",
+      "board": "eulermotors",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/eulermotors",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "EV/commercial",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:euler-motors"
+    },
+    {
+      "name": "Evalueserve",
+      "ats": "ashby",
+      "board": "evalueserve",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/evalueserve",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "research/analytics BPO",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:evalueserve"
+    },
+    {
+      "name": "EXL Service",
+      "ats": "ashby",
+      "board": "exlservice",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/exlservice",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "analytics/BPO",
+      "hq": "Noida",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:exl-service"
+    },
+    {
+      "name": "Exotel",
+      "ats": "greenhouse",
+      "board": "exotel",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/exotel",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "communication SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:exotel"
+    },
+    {
+      "name": "Exotel",
+      "ats": "lever",
+      "board": "exotel",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/exotel",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "CPaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:exotel"
+    },
+    {
+      "name": "Ezetap",
+      "ats": "greenhouse",
+      "board": "ezetap",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/ezetap",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "payments SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:ezetap"
+    },
+    {
+      "name": "Facilio",
+      "ats": "ashby",
+      "board": "facilio",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/facilio",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "property ops SaaS",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:facilio"
+    },
+    {
+      "name": "Fampay",
+      "ats": "greenhouse",
+      "board": "fampay",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/fampay",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "neobank/teen",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:fampay"
+    },
+    {
+      "name": "Fashinza",
+      "ats": "lever",
+      "board": "fashinza",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/fashinza",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fashion B2B",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:fashinza"
+    },
+    {
+      "name": "Fi Money",
+      "ats": "ashby",
+      "board": "epifi",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/epifi",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "neobank",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:fi-money"
+    },
+    {
+      "name": "Fibe (EarlySalary)",
+      "ats": "lever",
+      "board": "earlysalary",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/earlysalary",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/salary",
+      "hq": "Pune",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:fibe-earlysalary"
+    },
+    {
+      "name": "Finarkein Analytics",
+      "ats": "ashby",
+      "board": "finarkein",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/finarkein",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech data/AA framework",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:finarkein-analytics"
+    },
+    {
+      "name": "FirstCry",
+      "ats": "ashby",
+      "board": "firstcry",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/firstcry",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "baby/kids ecommerce",
+      "hq": "Pune",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:firstcry"
+    },
+    {
+      "name": "Fisdom",
+      "ats": "ashby",
+      "board": "fisdom",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/fisdom",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "wealth management",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:fisdom"
+    },
+    {
+      "name": "Flutura",
+      "ats": "greenhouse",
+      "board": "flutura",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/flutura",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "industrial analytics",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:flutura"
+    },
+    {
+      "name": "Fractal Analytics",
+      "ats": "greenhouse",
+      "board": "fractal",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/fractal",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "analytics/AI",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:fractal-analytics"
+    },
+    {
+      "name": "Freo",
+      "ats": "greenhouse",
+      "board": "freo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/freo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "neobank/credit",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:freo"
+    },
+    {
+      "name": "Freshworks",
+      "ats": "greenhouse",
+      "board": "freshworks",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/freshworks",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "SaaS/CRM",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:freshworks"
+    },
+    {
+      "name": "GlobalBees",
+      "ats": "ashby",
+      "board": "globalbees",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/globalbees",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "D2C aggregator",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:globalbees"
+    },
+    {
+      "name": "Gnani AI",
+      "ats": "ashby",
+      "board": "gnani",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/gnani",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "voice AI",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:gnani-ai"
+    },
+    {
+      "name": "Gojek India",
+      "ats": "greenhouse",
+      "board": "gojek",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/gojek",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "super-app/tech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:gojek-india"
+    },
+    {
+      "name": "Gramener",
+      "ats": "ashby",
+      "board": "gramener",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/gramener",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "data visualization/analytics",
+      "hq": "Hyderabad",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:gramener"
+    },
+    {
+      "name": "Great Learning",
+      "ats": "greenhouse",
+      "board": "greatlearning",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/greatlearning",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "edtech",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:great-learning"
+    },
+    {
+      "name": "Greenpanel",
+      "ats": "ashby",
+      "board": "greenpanel",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/greenpanel",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "sustainability",
+      "hq": "Kolkata",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:greenpanel"
+    },
+    {
+      "name": "Groww",
+      "ats": "lever",
+      "board": "growwapp",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/growwapp",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "fintech/investment",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:groww"
+    },
+    {
+      "name": "Gupshup",
+      "ats": "greenhouse",
+      "board": "gupshup",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/gupshup",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "conversational AI",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:gupshup"
+    },
+    {
+      "name": "Happay",
+      "ats": "greenhouse",
+      "board": "happay",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/happay",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/expense",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:happay"
+    },
+    {
+      "name": "Happiest Minds",
+      "ats": "greenhouse",
+      "board": "happiestminds",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/happiestminds",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "IT services/digital",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:happiest-minds"
+    },
+    {
+      "name": "Haptik",
+      "ats": "lever",
+      "board": "haptik",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/haptik",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "conversational AI",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:haptik"
+    },
+    {
+      "name": "Hasura",
+      "ats": "greenhouse",
+      "board": "hasura",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/hasura",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "dev infra",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:hasura"
+    },
+    {
+      "name": "Healthplix",
+      "ats": "greenhouse",
+      "board": "healthplix",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/healthplix",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "health tech/SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:healthplix"
+    },
+    {
+      "name": "Helpshift",
+      "ats": "greenhouse",
+      "board": "helpshift",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/helpshift",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "customer support SaaS",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:helpshift"
+    },
+    {
+      "name": "Housing.com",
+      "ats": "lever",
+      "board": "housing",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/housing",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "proptech",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:housing-com"
+    },
+    {
+      "name": "Icertis",
+      "ats": "lever",
+      "board": "icertis",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/icertis",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "SaaS/legal",
+      "hq": "Pune",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:icertis"
+    },
+    {
+      "name": "IIFL Finance",
+      "ats": "lever",
+      "board": "iifl",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/iifl",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "NBFC/lending",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:iifl-finance"
+    },
+    {
+      "name": "INDmoney",
+      "ats": "ashby",
+      "board": "indmoney",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/indmoney",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "wealth management",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:indmoney"
+    },
+    {
+      "name": "iNeuron",
+      "ats": "greenhouse",
+      "board": "ineuron",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/ineuron",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "edtech/tech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:ineuron"
+    },
+    {
+      "name": "InMobi",
+      "ats": "greenhouse",
+      "board": "inmobi",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/inmobi",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "adtech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:inmobi"
+    },
+    {
+      "name": "Innovaccer",
+      "ats": "greenhouse",
+      "board": "innovaccer",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/innovaccer",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "health tech",
+      "hq": "Noida",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:innovaccer"
+    },
+    {
+      "name": "Innoviti",
+      "ats": "ashby",
+      "board": "innoviti",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/innoviti",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/payments",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:innoviti"
+    },
+    {
+      "name": "Intellect Design Arena",
+      "ats": "ashby",
+      "board": "intellectdesign",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/intellectdesign",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "banking/fintech software",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:intellect-design-arena"
+    },
+    {
+      "name": "ixigo",
+      "ats": "lever",
+      "board": "ixigo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/ixigo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "travel tech",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:ixigo"
+    },
+    {
+      "name": "Jar",
+      "ats": "ashby",
+      "board": "jar-app",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/jar-app",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "savings/fintech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:jar"
+    },
+    {
+      "name": "Josh (DailyHunt)",
+      "ats": "ashby",
+      "board": "josh",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/josh",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "short video/content",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:josh-dailyhunt"
+    },
+    {
+      "name": "Juspay",
+      "ats": "greenhouse",
+      "board": "juspay",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/juspay",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:juspay"
+    },
+    {
+      "name": "Kaleyra",
+      "ats": "ashby",
+      "board": "kaleyra",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/kaleyra",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "CPaaS/communication",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:kaleyra"
+    },
+    {
+      "name": "Kapture CRM",
+      "ats": "greenhouse",
+      "board": "kapture",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/kapture",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "CRM/SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:kapture-crm"
+    },
+    {
+      "name": "Karza Technologies",
+      "ats": "ashby",
+      "board": "karza",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/karza",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/KYC/data",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:karza-technologies"
+    },
+    {
+      "name": "Keka HR",
+      "ats": "lever",
+      "board": "keka",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/keka",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "HR tech",
+      "hq": "Hyderabad",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:keka-hr"
+    },
+    {
+      "name": "Khatabook",
+      "ats": "ashby",
+      "board": "khatabook",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/khatabook",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "SMB fintech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:khatabook"
+    },
+    {
+      "name": "Kissht",
+      "ats": "lever",
+      "board": "kissht",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/kissht",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/lending",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:kissht"
+    },
+    {
+      "name": "Konversai",
+      "ats": "greenhouse",
+      "board": "konversai",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/konversai",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "edtech/mentoring",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:konversai"
+    },
+    {
+      "name": "KreditBee",
+      "ats": "lever",
+      "board": "kreditbee",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/kreditbee",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/lending",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:kreditbee"
+    },
+    {
+      "name": "Kredivo",
+      "ats": "ashby",
+      "board": "kredivo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/kredivo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "BNPL",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:kredivo"
+    },
+    {
+      "name": "Kredx",
+      "ats": "greenhouse",
+      "board": "kredx",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/kredx",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "trade finance",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:kredx"
+    },
+    {
+      "name": "Krutrim",
+      "ats": "ashby",
+      "board": "krutrim",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/krutrim",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "AI",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:krutrim"
+    },
+    {
+      "name": "Kutumb",
+      "ats": "ashby",
+      "board": "kutumb",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/kutumb",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "community platform",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:kutumb"
+    },
+    {
+      "name": "LatentView Analytics",
+      "ats": "greenhouse",
+      "board": "latentview",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/latentview",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "analytics consulting",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:latentview-analytics"
+    },
+    {
+      "name": "LeadSquared",
+      "ats": "greenhouse",
+      "board": "leadsquared",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/leadsquared",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "CRM/SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:leadsquared"
+    },
+    {
+      "name": "Leegality",
+      "ats": "ashby",
+      "board": "leegality",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/leegality",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "legaltech/esign",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:leegality"
+    },
+    {
+      "name": "Lendingkart",
+      "ats": "ashby",
+      "board": "lendingkart",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/lendingkart",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "SMB lending/fintech",
+      "hq": "Ahmedabad",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:lendingkart"
+    },
+    {
+      "name": "Lenskart",
+      "ats": "greenhouse",
+      "board": "lenskart",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/lenskart",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "ecommerce/D2C",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:lenskart"
+    },
+    {
+      "name": "Licious",
+      "ats": "lever",
+      "board": "licious",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/licious",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "D2C/fresh food",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:licious"
+    },
+    {
+      "name": "Log9 Materials",
+      "ats": "lever",
+      "board": "log9materials",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/log9materials",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "EV batteries",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:log9-materials"
+    },
+    {
+      "name": "Mad Street Den",
+      "ats": "greenhouse",
+      "board": "madstreetden",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/madstreetden",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "AI/computer vision",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:mad-street-den"
+    },
+    {
+      "name": "Magicpin",
+      "ats": "ashby",
+      "board": "magicpin",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/magicpin",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "local commerce",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:magicpin"
+    },
+    {
+      "name": "MakeMyTrip",
+      "ats": "lever",
+      "board": "makemytrip",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/makemytrip",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "travel tech",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:makemytrip"
+    },
+    {
+      "name": "Mamaearth",
+      "ats": "greenhouse",
+      "board": "mamaearth",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/mamaearth",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "D2C/FMCG",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:mamaearth"
+    },
+    {
+      "name": "Manthan",
+      "ats": "ashby",
+      "board": "manthan",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/manthan",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "retail analytics SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:manthan"
+    },
+    {
+      "name": "MathCo (The Math Company)",
+      "ats": "ashby",
+      "board": "themathcompany",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/themathcompany",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "AI/analytics consulting",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:mathco-the-math-company"
+    },
+    {
+      "name": "MediBuddy",
+      "ats": "ashby",
+      "board": "medibuddy",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/medibuddy",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "health tech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:medibuddy"
+    },
+    {
+      "name": "Medikabazaar",
+      "ats": "lever",
+      "board": "medikabazaar",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/medikabazaar",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "B2B medtech",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:medikabazaar"
+    },
+    {
+      "name": "Meesho",
+      "ats": "lever",
+      "board": "meesho",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/meesho",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "social commerce",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:meesho"
+    },
+    {
+      "name": "Mensa Brands",
+      "ats": "ashby",
+      "board": "mensabrands",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/mensabrands",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "D2C aggregator",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:mensa-brands"
+    },
+    {
+      "name": "Mihup",
+      "ats": "ashby",
+      "board": "mihup",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/mihup",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "voice AI",
+      "hq": "Kolkata",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:mihup"
+    },
+    {
+      "name": "Mindtickle",
+      "ats": "lever",
+      "board": "mindtickle",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/mindtickle",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "SaaS/sales enablement",
+      "hq": "Pune",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:mindtickle"
+    },
+    {
+      "name": "Mintifi",
+      "ats": "greenhouse",
+      "board": "mintifi",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/mintifi",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "supply chain fintech",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:mintifi"
+    },
+    {
+      "name": "Mobikwik",
+      "ats": "ashby",
+      "board": "mobikwik",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/mobikwik",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/wallet",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:mobikwik"
+    },
+    {
+      "name": "MoEngage",
+      "ats": "greenhouse",
+      "board": "moengage",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/moengage",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "marketing tech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:moengage"
+    },
+    {
+      "name": "Moglix",
+      "ats": "lever",
+      "board": "moglix",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/moglix",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "B2B industrial",
+      "hq": "Noida",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:moglix"
+    },
+    {
+      "name": "Moj (ShareChat)",
+      "ats": "ashby",
+      "board": "moj",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/moj",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "short video",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:moj-sharechat"
+    },
+    {
+      "name": "MoneyTap",
+      "ats": "lever",
+      "board": "moneytap",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/moneytap",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/credit",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:moneytap"
+    },
+    {
+      "name": "Moxo",
+      "ats": "greenhouse",
+      "board": "moxo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/moxo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:moxo"
+    },
+    {
+      "name": "Mswipe",
+      "ats": "lever",
+      "board": "mswipe",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/mswipe",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/payments",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:mswipe"
+    },
+    {
+      "name": "Mu Sigma",
+      "ats": "greenhouse",
+      "board": "mu-sigma",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/mu-sigma",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "analytics services",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:mu-sigma"
+    },
+    {
+      "name": "Navi Technologies",
+      "ats": "greenhouse",
+      "board": "navi",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/navi",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/insurance",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:navi-technologies"
+    },
+    {
+      "name": "Netcore Cloud",
+      "ats": "greenhouse",
+      "board": "netcorecloud",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/netcorecloud",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "marketing tech",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:netcore-cloud"
+    },
+    {
+      "name": "Ninjacart",
+      "ats": "lever",
+      "board": "ninjacart",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/ninjacart",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "agritech/supply chain",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:ninjacart"
+    },
+    {
+      "name": "Nira Finance",
+      "ats": "ashby",
+      "board": "nira-finance",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/nira-finance",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/credit",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:nira-finance"
+    },
+    {
+      "name": "Niramai",
+      "ats": "greenhouse",
+      "board": "niramai",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/niramai",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "health tech/AI",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:niramai"
+    },
+    {
+      "name": "Niswey",
+      "ats": "lever",
+      "board": "niswey",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/niswey",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "marketing tech",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:niswey"
+    },
+    {
+      "name": "Niyo",
+      "ats": "greenhouse",
+      "board": "niyo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/niyo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "neobank",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:niyo"
+    },
+    {
+      "name": "NoBroker",
+      "ats": "lever",
+      "board": "nobroker",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/nobroker",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "proptech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:nobroker"
+    },
+    {
+      "name": "Nucleus Software",
+      "ats": "ashby",
+      "board": "nucleussoftware",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/nucleussoftware",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "lending software",
+      "hq": "Noida",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:nucleus-software"
+    },
+    {
+      "name": "Numberz",
+      "ats": "greenhouse",
+      "board": "numberz",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/numberz",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:numberz"
+    },
+    {
+      "name": "Observe.AI",
+      "ats": "ashby",
+      "board": "observeai",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/observeai",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "AI/contact center",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:observe-ai"
+    },
+    {
+      "name": "Ofbusiness",
+      "ats": "lever",
+      "board": "ofbusiness",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/ofbusiness",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "B2B raw materials",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:ofbusiness"
+    },
+    {
+      "name": "OkCredit",
+      "ats": "ashby",
+      "board": "okcredit",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/okcredit",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "SMB fintech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:okcredit"
+    },
+    {
+      "name": "Ola",
+      "ats": "ashby",
+      "board": "olacabs",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/olacabs",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "mobility",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:ola"
+    },
+    {
+      "name": "Ola Electric",
+      "ats": "lever",
+      "board": "olaelectric",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/olaelectric",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "EV/hardware",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:ola-electric"
+    },
+    {
+      "name": "OneCode",
+      "ats": "ashby",
+      "board": "onecode",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/onecode",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "insurance distribution",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:onecode"
+    },
+    {
+      "name": "Open Financial",
+      "ats": "greenhouse",
+      "board": "open-financial",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/open-financial",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "neobank/B2B",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:open-financial"
+    },
+    {
+      "name": "OYO Rooms",
+      "ats": "ashby",
+      "board": "oyorooms",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/oyorooms",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "hospitality/travel",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:oyo-rooms"
+    },
+    {
+      "name": "Paperflite",
+      "ats": "ashby",
+      "board": "paperflite",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/paperflite",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "sales enablement SaaS",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:paperflite"
+    },
+    {
+      "name": "Paytm Money",
+      "ats": "lever",
+      "board": "paytmmoney",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/paytmmoney",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/investment",
+      "hq": "Noida",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:paytm-money"
+    },
+    {
+      "name": "Pepper Content",
+      "ats": "ashby",
+      "board": "peppercontent",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/peppercontent",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "content marketplace",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:pepper-content"
+    },
+    {
+      "name": "Pepperfry",
+      "ats": "ashby",
+      "board": "pepperfry",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/pepperfry",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "furniture ecommerce",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:pepperfry"
+    },
+    {
+      "name": "Perfios",
+      "ats": "greenhouse",
+      "board": "perfios",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/perfios",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/data",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:perfios"
+    },
+    {
+      "name": "PharmEasy",
+      "ats": "lever",
+      "board": "pharmeasy",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/pharmeasy",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "healthtech/pharma",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:pharmeasy"
+    },
+    {
+      "name": "PhillipCapital India",
+      "ats": "lever",
+      "board": "phillipcapital",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/phillipcapital",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "financial services",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:phillipcapital-india"
+    },
+    {
+      "name": "Physics Wallah",
+      "ats": "ashby",
+      "board": "physicswallah",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/physicswallah",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "edtech",
+      "hq": "Noida",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:physics-wallah"
+    },
+    {
+      "name": "Pixxel",
+      "ats": "ashby",
+      "board": "pixxel",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/pixxel",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "space tech/satellite",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:pixxel"
+    },
+    {
+      "name": "Pocket FM",
+      "ats": "ashby",
+      "board": "pocketfm",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/pocketfm",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "audio content",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:pocket-fm"
+    },
+    {
+      "name": "Portea Medical",
+      "ats": "greenhouse",
+      "board": "portea",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/portea",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "home healthcare",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:portea-medical"
+    },
+    {
+      "name": "Porter",
+      "ats": "lever",
+      "board": "porter",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/porter",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "last-mile logistics",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:porter"
+    },
+    {
+      "name": "Postman",
+      "ats": "greenhouse",
+      "board": "postman",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/postman",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "devtools",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:postman"
+    },
+    {
+      "name": "Practo",
+      "ats": "greenhouse",
+      "board": "practo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/practo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "health tech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:practo"
+    },
+    {
+      "name": "Pratilipi",
+      "ats": "ashby",
+      "board": "pratilipi",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/pratilipi",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "vernacular content",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:pratilipi"
+    },
+    {
+      "name": "Pristyn Care",
+      "ats": "lever",
+      "board": "pristyncare",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/pristyncare",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "healthtech/surgery",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:pristyn-care"
+    },
+    {
+      "name": "Progcap",
+      "ats": "greenhouse",
+      "board": "progcap",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/progcap",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/B2B credit",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:progcap"
+    },
+    {
+      "name": "Purplle",
+      "ats": "greenhouse",
+      "board": "purplle",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/purplle",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "beauty/ecommerce",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:purplle"
+    },
+    {
+      "name": "Quantiphi",
+      "ats": "ashby",
+      "board": "quantiphi",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/quantiphi",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "AI/analytics consulting",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:quantiphi"
+    },
+    {
+      "name": "RateGain",
+      "ats": "lever",
+      "board": "rategain",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/rategain",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "travel SaaS",
+      "hq": "Noida",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:rategain"
+    },
+    {
+      "name": "Razorpay",
+      "ats": "greenhouse",
+      "board": "razorpay",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/razorpay",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "fintech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:razorpay"
+    },
+    {
+      "name": "Recykal",
+      "ats": "ashby",
+      "board": "recykal",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/recykal",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "sustainability/waste",
+      "hq": "Hyderabad",
+      "note": "current employer — skip for applications",
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:recykal"
+    },
+    {
+      "name": "RenewBuy",
+      "ats": "lever",
+      "board": "renewbuy",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/renewbuy",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "insurtech/distribution",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:renewbuy"
+    },
+    {
+      "name": "Rivigo",
+      "ats": "greenhouse",
+      "board": "rivigo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/rivigo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "trucking/logistics",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:rivigo"
+    },
+    {
+      "name": "Rupeek",
+      "ats": "ashby",
+      "board": "rupeek",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/rupeek",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/gold loans",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:rupeek"
+    },
+    {
+      "name": "Sahamati",
+      "ats": "ashby",
+      "board": "sahamati",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/sahamati",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "account aggregator/fintech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:sahamati"
+    },
+    {
+      "name": "Salesken",
+      "ats": "greenhouse",
+      "board": "salesken",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/salesken",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "sales intelligence",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:salesken"
+    },
+    {
+      "name": "Samco Securities",
+      "ats": "lever",
+      "board": "samco",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/samco",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "stockbroking",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:samco-securities"
+    },
+    {
+      "name": "Sarvam AI",
+      "ats": "ashby",
+      "board": "sarvam",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/sarvam",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops",
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "hq": "Bangalore",
+      "tier": "1",
+      "domain": "AI/LLM",
+      "id": "ashby:sarvam-ai"
+    },
+    {
+      "name": "Scaler",
+      "ats": "greenhouse",
+      "board": "scaler",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/scaler",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "edtech/tech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:scaler"
+    },
+    {
+      "name": "Setu",
+      "ats": "greenhouse",
+      "board": "setu",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/setu",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech infra",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:setu"
+    },
+    {
+      "name": "Shadowfax",
+      "ats": "greenhouse",
+      "board": "shadowfax",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/shadowfax",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "logistics",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:shadowfax"
+    },
+    {
+      "name": "ShareChat",
+      "ats": "ashby",
+      "board": "sharechat",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/sharechat",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "social media",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:sharechat"
+    },
+    {
+      "name": "Shiprocket",
+      "ats": "lever",
+      "board": "shiprocket",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/shiprocket",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "logistics SaaS",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:shiprocket"
+    },
+    {
+      "name": "Sigmoid",
+      "ats": "greenhouse",
+      "board": "sigmoid",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/sigmoid",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "data engineering",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:sigmoid"
+    },
+    {
+      "name": "Signzy",
+      "ats": "greenhouse",
+      "board": "signzy",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/signzy",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/KYC",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:signzy"
+    },
+    {
+      "name": "Simplilearn",
+      "ats": "greenhouse",
+      "board": "simplilearn",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/simplilearn",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "edtech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:simplilearn"
+    },
+    {
+      "name": "Skyroot Aerospace",
+      "ats": "ashby",
+      "board": "skyroot",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/skyroot",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "space tech",
+      "hq": "Hyderabad",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:skyroot-aerospace"
+    },
+    {
+      "name": "Slice",
+      "ats": "ashby",
+      "board": "sliceit",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/sliceit",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/BNPL",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:slice"
+    },
+    {
+      "name": "Slintel (6sense India)",
+      "ats": "ashby",
+      "board": "slintel",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/slintel",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "B2B sales intelligence",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:slintel-6sense-india"
+    },
+    {
+      "name": "Smallcase",
+      "ats": "ashby",
+      "board": "smallcase",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/smallcase",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "investment/fintech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:smallcase"
+    },
+    {
+      "name": "Spinny",
+      "ats": "lever",
+      "board": "spinny",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/spinny",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "used-car marketplace",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:spinny"
+    },
+    {
+      "name": "Springworks",
+      "ats": "lever",
+      "board": "springworks",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/springworks",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "HR tech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:springworks"
+    },
+    {
+      "name": "Sprinklr",
+      "ats": "greenhouse",
+      "board": "sprinklr",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/sprinklr",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "marketing tech",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:sprinklr"
+    },
+    {
+      "name": "Sprinto",
+      "ats": "ashby",
+      "board": "sprinto",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/sprinto",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "compliance SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:sprinto"
+    },
+    {
+      "name": "Square Yards",
+      "ats": "lever",
+      "board": "squareyards",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/squareyards",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "proptech",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:square-yards"
+    },
+    {
+      "name": "Stanza Living",
+      "ats": "ashby",
+      "board": "stanzaliving",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/stanzaliving",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "co-living/proptech",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:stanza-living"
+    },
+    {
+      "name": "Stashfin",
+      "ats": "ashby",
+      "board": "stashfin",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/stashfin",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/credit",
+      "hq": "Delhi",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:stashfin"
+    },
+    {
+      "name": "Styli (Landmark Group)",
+      "ats": "lever",
+      "board": "styli",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/styli",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fashion ecommerce",
+      "hq": "Dubai/India",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:styli-landmark-group"
+    },
+    {
+      "name": "Subex",
+      "ats": "ashby",
+      "board": "subex",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/subex",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "telecom analytics/AI",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:subex"
+    },
+    {
+      "name": "Sugar Cosmetics",
+      "ats": "ashby",
+      "board": "sugarcosmetics",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/sugarcosmetics",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "D2C/beauty",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:sugar-cosmetics"
+    },
+    {
+      "name": "sumHR",
+      "ats": "lever",
+      "board": "sumhr",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/sumhr",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "HR tech",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:sumhr"
+    },
+    {
+      "name": "Suprsend",
+      "ats": "ashby",
+      "board": "suprsend",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/suprsend",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "notifications infra",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:suprsend"
+    },
+    {
+      "name": "Tata 1mg",
+      "ats": "lever",
+      "board": "tata1mg",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/tata1mg",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "healthtech/pharma",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:tata-1mg"
+    },
+    {
+      "name": "Tata Digital",
+      "ats": "ashby",
+      "board": "tatadigital",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/tatadigital",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "super-app/digital",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:tata-digital"
+    },
+    {
+      "name": "Teachmint",
+      "ats": "greenhouse",
+      "board": "teachmint",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/teachmint",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "edtech/SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:teachmint"
+    },
+    {
+      "name": "Tiger Analytics",
+      "ats": "greenhouse",
+      "board": "tigeranalytics",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/tigeranalytics",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "analytics consulting",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:tiger-analytics"
+    },
+    {
+      "name": "Toplyne",
+      "ats": "ashby",
+      "board": "toplyne",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/toplyne",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "product-led growth SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:toplyne"
+    },
+    {
+      "name": "Turtlemint",
+      "ats": "ashby",
+      "board": "turtlemint",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/turtlemint",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "insurtech",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:turtlemint"
+    },
+    {
+      "name": "Udaan",
+      "ats": "ashby",
+      "board": "udaan",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/udaan",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "B2B commerce",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:udaan"
+    },
+    {
+      "name": "Unacademy",
+      "ats": "greenhouse",
+      "board": "unacademy",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/unacademy",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "edtech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:unacademy"
+    },
+    {
+      "name": "Unacademy (Graphy)",
+      "ats": "ashby",
+      "board": "graphy",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/graphy",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "creator edtech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:unacademy-graphy"
+    },
+    {
+      "name": "Uniphore",
+      "ats": "greenhouse",
+      "board": "uniphore",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/uniphore",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "conversational AI",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:uniphore"
+    },
+    {
+      "name": "upGrad",
+      "ats": "greenhouse",
+      "board": "upgrad",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/upgrad",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "edtech",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:upgrad"
+    },
+    {
+      "name": "Upstox",
+      "ats": "ashby",
+      "board": "upstox",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/upstox",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fintech/investment",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:upstox"
+    },
+    {
+      "name": "Urban Company",
+      "ats": "lever",
+      "board": "urbanclap",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/urbanclap",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "home services",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:urban-company"
+    },
+    {
+      "name": "Vedantu",
+      "ats": "greenhouse",
+      "board": "vedantu",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/vedantu",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "edtech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:vedantu"
+    },
+    {
+      "name": "Verse Innovation (DailyHunt)",
+      "ats": "ashby",
+      "board": "verseinnovation",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/verseinnovation",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "news/content",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:verse-innovation-dailyhunt"
+    },
+    {
+      "name": "Vokal",
+      "ats": "ashby",
+      "board": "vokal",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/vokal",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "vernacular content",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:vokal"
+    },
+    {
+      "name": "Vyapar",
+      "ats": "greenhouse",
+      "board": "vyapar",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/vyapar",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "SMB accounting SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:vyapar"
+    },
+    {
+      "name": "Vymo",
+      "ats": "lever",
+      "board": "vymo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/vymo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "SaaS/sales",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:vymo"
+    },
+    {
+      "name": "Wakefit",
+      "ats": "ashby",
+      "board": "wakefit",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/wakefit",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "D2C/furniture",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:wakefit"
+    },
+    {
+      "name": "Waycool",
+      "ats": "ashby",
+      "board": "waycool",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/waycool",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "agritech/supply chain",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:waycool"
+    },
+    {
+      "name": "WebEngage",
+      "ats": "greenhouse",
+      "board": "webengage",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/webengage",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "marketing tech",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:webengage"
+    },
+    {
+      "name": "Whatfix",
+      "ats": "greenhouse",
+      "board": "whatfix",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/whatfix",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "SaaS/DAP",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:whatfix"
+    },
+    {
+      "name": "WNS Global Services",
+      "ats": "ashby",
+      "board": "wns",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/wns",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "analytics/BPO",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:wns-global-services"
+    },
+    {
+      "name": "Yash Technologies",
+      "ats": "lever",
+      "board": "yash-technologies",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/yash-technologies",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "IT consulting",
+      "hq": "Indore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:yash-technologies"
+    },
+    {
+      "name": "Yellow.ai",
+      "ats": "ashby",
+      "board": "yellowai",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/yellowai",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "conversational AI",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:yellow-ai"
+    },
+    {
+      "name": "Yubi (CredAvenue)",
+      "ats": "greenhouse",
+      "board": "yubi",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/yubi",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "debt marketplace",
+      "hq": "Chennai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:yubi-credavenue"
+    },
+    {
+      "name": "Yulu",
+      "ats": "ashby",
+      "board": "yulu",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/yulu",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "micro-mobility/EV",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:yulu"
+    },
+    {
+      "name": "Zenoti",
+      "ats": "lever",
+      "board": "zenoti",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/zenoti",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "SaaS/wellness",
+      "hq": "Hyderabad",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:zenoti"
+    },
+    {
+      "name": "Zepto",
+      "ats": "lever",
+      "board": "zepto",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/zepto",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "quick commerce",
+      "hq": "Mumbai",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:zepto"
+    },
+    {
+      "name": "ZestMoney",
+      "ats": "lever",
+      "board": "zestmoney",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/zestmoney",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "BNPL/fintech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:zestmoney"
+    },
+    {
+      "name": "Zeta Suite",
+      "ats": "ashby",
+      "board": "zeta",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/zeta",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "HR/benefits SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:zeta-suite"
+    },
+    {
+      "name": "Zetwerk",
+      "ats": "lever",
+      "board": "zetwerk",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/zetwerk",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "manufacturing/B2B",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:zetwerk"
+    },
+    {
+      "name": "Zilingo India",
+      "ats": "lever",
+      "board": "zilingo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/zilingo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fashion tech",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "lever:zilingo-india"
+    },
+    {
+      "name": "Zivame",
+      "ats": "greenhouse",
+      "board": "zivame",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/zivame",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "fashion/D2C",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:zivame"
+    },
+    {
+      "name": "Zomato",
+      "ats": "ashby",
+      "board": "zomato",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/zomato",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "1",
+      "domain": "food delivery",
+      "hq": "Gurgaon",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:zomato"
+    },
+    {
+      "name": "Zowork",
+      "ats": "greenhouse",
+      "board": "zowork",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/zowork",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "workforce SaaS",
+      "hq": "Bangalore",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "greenhouse:zowork"
+    },
+    {
+      "name": "ZS Associates India",
+      "ats": "ashby",
+      "board": "zs-associates",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/zs-associates",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "tier": "2",
+      "domain": "analytics/pharma consulting",
+      "hq": "Pune",
+      "note": null,
+      "source_repos": [
+        "career-ops-india"
+      ],
+      "category": "india-curated",
+      "id": "ashby:zs-associates-india"
+    },
+    {
+      "name": "BrowserStack",
+      "ats": "workday",
+      "board": "browserstack/wd3/External",
+      "region": null,
+      "workday_host": "jobs",
+      "careers_url": "https://browserstack.wd3.myworkdayjobs.com/External",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "workday:browserstack"
+    },
+    {
+      "name": "CloudSEK",
+      "ats": "greenhouse",
+      "board": "cloudsek",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/cloudsek",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "greenhouse:cloudsek"
+    },
+    {
+      "name": "CRED",
+      "ats": "lever",
+      "board": "cred",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/cred",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "lever:cred"
+    },
+    {
+      "name": "Druva",
+      "ats": "greenhouse",
+      "board": "druva",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/druva",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "greenhouse:druva"
+    },
+    {
+      "name": "EatClub",
+      "ats": "workable",
+      "board": "eatclub",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://apply.workable.com/eatclub",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "workable:eatclub"
+    },
+    {
+      "name": "Freshworks",
+      "ats": "smartrecruiters",
+      "board": "freshworks",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.smartrecruiters.com/freshworks",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "smartrecruiters:freshworks"
+    },
+    {
+      "name": "Groww",
+      "ats": "greenhouse",
+      "board": "groww",
+      "region": "eu",
+      "workday_host": null,
+      "careers_url": "https://job-boards.eu.greenhouse.io/groww",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "greenhouse:groww"
+    },
+    {
+      "name": "Groww",
+      "ats": "greenhouse",
+      "board": "groww",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/groww",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "greenhouse:groww"
+    },
+    {
+      "name": "InMobi",
+      "ats": "greenhouse",
+      "board": "inmobi",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/inmobi",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "greenhouse:inmobi"
+    },
+    {
+      "name": "ixigo",
+      "ats": "smartrecruiters",
+      "board": "ixigo",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.smartrecruiters.com/ixigo",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "smartrecruiters:ixigo"
+    },
+    {
+      "name": "Jar",
+      "ats": "jazzhr",
+      "board": "changejar",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://changejar.applytojob.com/apply",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "jazzhr:jar"
+    },
+    {
+      "name": "Lenskart",
+      "ats": "recruitee",
+      "board": "lenskartcareers",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://lenskartcareers.recruitee.com",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "recruitee:lenskart"
+    },
+    {
+      "name": "Meesho",
+      "ats": "lever",
+      "board": "meesho",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/meesho",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "lever:meesho"
+    },
+    {
+      "name": "Mindtickle",
+      "ats": "lever",
+      "board": "mindtickle",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/mindtickle",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "lever:mindtickle"
+    },
+    {
+      "name": "MindTickle",
+      "ats": "smartrecruiters",
+      "board": "mindtickle",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.smartrecruiters.com/mindtickle",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "smartrecruiters:mindtickle"
+    },
+    {
+      "name": "Observe.AI",
+      "ats": "greenhouse",
+      "board": "observeai",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/observeai",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "greenhouse:observe-ai"
+    },
+    {
+      "name": "Paytm",
+      "ats": "lever",
+      "board": "paytm",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/paytm",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "lever:paytm"
+    },
+    {
+      "name": "Porter",
+      "ats": "lever",
+      "board": "porter",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/porter",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "lever:porter"
+    },
+    {
+      "name": "Quantiphi",
+      "ats": "workday",
+      "board": "quantiphi/wd1/Careers_at_Quantiphi",
+      "region": null,
+      "workday_host": "jobs",
+      "careers_url": "https://quantiphi.wd1.myworkdayjobs.com/Careers_at_Quantiphi",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "workday:quantiphi"
+    },
+    {
+      "name": "Razorpay",
+      "ats": "greenhouse",
+      "board": "razorpaysoftwareprivatelimited",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "greenhouse:razorpay"
+    },
+    {
+      "name": "Scalar",
+      "ats": "ashby",
+      "board": "scalar",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.ashbyhq.com/scalar",
+      "website": "scalar.com",
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "ashby:scalar"
+    },
+    {
+      "name": "Sigmoid",
+      "ats": "greenhouse",
+      "board": "sigmoid",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/sigmoid",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "greenhouse:sigmoid"
+    },
+    {
+      "name": "Sprinto",
+      "ats": "lever",
+      "board": "Sprinto",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/Sprinto",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "lever:sprinto"
+    },
+    {
+      "name": "Turtlemint",
+      "ats": "smartrecruiters",
+      "board": "Turtlemint",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.smartrecruiters.com/Turtlemint",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "smartrecruiters:turtlemint"
+    },
+    {
+      "name": "Zenoti",
+      "ats": "greenhouse",
+      "board": "zenoti",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://job-boards.greenhouse.io/zenoti",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "greenhouse:zenoti"
+    },
+    {
+      "name": "Zeta",
+      "ats": "lever",
+      "board": "zeta",
+      "region": "us",
+      "workday_host": null,
+      "careers_url": "https://jobs.lever.co/zeta",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "source_repos": [
+        "career-ops"
+      ],
+      "category": "india-global-registry",
+      "id": "lever:zeta"
+    },
+    {
+      "name": "Accenture",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.accenture.com/in-en/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "Accenture India",
+      "portal": "Accenture Careers India",
+      "hiring": "mass fresher / off-campus",
+      "aliases": [
+        "Accenture India"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:accenture"
+    },
+    {
+      "name": "Amazon India",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.amazon.jobs/en/locations/india",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "Amazon India",
+      "portal": "Amazon Jobs",
+      "hiring": "off-campus / operations & tech",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:amazon-india"
+    },
+    {
+      "name": "Atos",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://atos.net/en/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Mumbai",
+      "full_name": "Atos India",
+      "portal": "Atos Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:atos"
+    },
+    {
+      "name": "Birlasoft",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.birlasoft.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Noida",
+      "full_name": "Birlasoft",
+      "portal": "Birlasoft Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:birlasoft"
+    },
+    {
+      "name": "Capgemini",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.capgemini.com/in-en/careers/",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Mumbai",
+      "full_name": "Capgemini India",
+      "portal": "Capgemini Careers India",
+      "hiring": "mass fresher / off-campus",
+      "aliases": [
+        "Capgemini India"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:capgemini"
+    },
+    {
+      "name": "Coforge",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.coforge.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Noida",
+      "full_name": "Coforge",
+      "portal": "Coforge Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:coforge"
+    },
+    {
+      "name": "Cognizant",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.cognizant.com",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Chennai",
+      "full_name": "Cognizant Technology Solutions",
+      "portal": "Cognizant Careers",
+      "hiring": "mass fresher / off-campus (GenC, GenC Next)",
+      "aliases": [
+        "Cognizant Technology Solutions"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:cognizant"
+    },
+    {
+      "name": "Concentrix",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://jobs.concentrix.com",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Gurgaon",
+      "full_name": "Concentrix",
+      "portal": "Concentrix Careers",
+      "hiring": "mass fresher / BPO",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:concentrix"
+    },
+    {
+      "name": "Cyient",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.cyient.com",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Hyderabad",
+      "full_name": "Cyient",
+      "portal": "Cyient Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:cyient"
+    },
+    {
+      "name": "Deloitte India",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www2.deloitte.com/in/en/careers.html",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Mumbai",
+      "full_name": "Deloitte India",
+      "portal": "Deloitte Careers India",
+      "hiring": "off-campus / consulting",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:deloitte-india"
+    },
+    {
+      "name": "DXC Technology",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://dxc.com/us/en/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "DXC Technology",
+      "portal": "DXC Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:dxc-technology"
+    },
+    {
+      "name": "EPAM",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.epam.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Hyderabad",
+      "full_name": "EPAM Systems India",
+      "portal": "EPAM Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [
+        "EPAM Systems"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:epam"
+    },
+    {
+      "name": "EXL",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.exlservice.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Noida",
+      "full_name": "EXL Service",
+      "portal": "EXL Careers",
+      "hiring": "mass fresher / analytics BPO",
+      "aliases": [
+        "EXL Service"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:exl"
+    },
+    {
+      "name": "EY GDS",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.ey.com/en_in/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "EY Global Delivery Services",
+      "portal": "EY Careers India",
+      "hiring": "off-campus / consulting",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:ey-gds"
+    },
+    {
+      "name": "Firstsource",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.firstsource.com/careers/",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Mumbai",
+      "full_name": "Firstsource Solutions",
+      "portal": "Firstsource Careers",
+      "hiring": "mass fresher / BPO",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:firstsource"
+    },
+    {
+      "name": "Genpact",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.genpact.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Gurgaon",
+      "full_name": "Genpact",
+      "portal": "Genpact Careers",
+      "hiring": "mass fresher / BPO",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:genpact"
+    },
+    {
+      "name": "Globant",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.globant.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Pune",
+      "full_name": "Globant India",
+      "portal": "Globant Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:globant"
+    },
+    {
+      "name": "Google India",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.google.com",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "Google India",
+      "portal": "Google Careers",
+      "hiring": "off-campus / tech",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:google-india"
+    },
+    {
+      "name": "Happiest Minds",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.happiestminds.com/careers/",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "Happiest Minds Technologies",
+      "portal": "Happiest Minds Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [
+        "Happiest Minds Technologies"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:happiest-minds"
+    },
+    {
+      "name": "HCLTech",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.hcltech.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Noida",
+      "full_name": "HCL Technologies",
+      "portal": "HCLTech Careers",
+      "hiring": "mass fresher / off-campus (TechBee)",
+      "aliases": [
+        "HCL Technologies",
+        "HCL"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:hcltech"
+    },
+    {
+      "name": "Hexaware",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://hexaware.com/careers/",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Mumbai",
+      "full_name": "Hexaware Technologies",
+      "portal": "Hexaware Careers",
+      "hiring": "mass fresher / off-campus",
+      "aliases": [
+        "Hexaware Technologies"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:hexaware"
+    },
+    {
+      "name": "IBM India",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.ibm.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "IBM India",
+      "portal": "IBM Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:ibm-india"
+    },
+    {
+      "name": "Infosys",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.infosys.com/careers/",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "Infosys Limited",
+      "portal": "Infosys Careers (career.infosys.com)",
+      "hiring": "mass fresher / off-campus (InfyTQ, HackWithInfy)",
+      "aliases": [
+        "Infosys Limited",
+        "Infosys BPM"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:infosys"
+    },
+    {
+      "name": "Infosys BPM",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.infosysbpm.com/careers.html",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "Infosys BPM",
+      "portal": "Infosys BPM Careers",
+      "hiring": "mass fresher / BPO",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:infosys-bpm"
+    },
+    {
+      "name": "KPIT",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.kpit.com/careers/",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Pune",
+      "full_name": "KPIT Technologies",
+      "portal": "KPIT Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [
+        "KPIT Technologies"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:kpit"
+    },
+    {
+      "name": "KPMG India",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://kpmg.com/in/en/home/careers.html",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Gurgaon",
+      "full_name": "KPMG India",
+      "portal": "KPMG Careers India",
+      "hiring": "off-campus / consulting",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:kpmg-india"
+    },
+    {
+      "name": "L&T Technology Services",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.ltts.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "L&T Technology Services",
+      "portal": "LTTS Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [
+        "LTTS"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:l-t-technology-services"
+    },
+    {
+      "name": "LTIMindtree",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.ltimindtree.com/careers/",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Mumbai",
+      "full_name": "LTIMindtree",
+      "portal": "LTIMindtree Careers",
+      "hiring": "mass fresher / off-campus",
+      "aliases": [
+        "Mindtree",
+        "L&T Infotech",
+        "LTI"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:ltimindtree"
+    },
+    {
+      "name": "Microsoft India",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.microsoft.com",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Hyderabad",
+      "full_name": "Microsoft India",
+      "portal": "Microsoft Careers",
+      "hiring": "off-campus / tech",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:microsoft-india"
+    },
+    {
+      "name": "Mphasis",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.mphasis.com",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "Mphasis",
+      "portal": "Mphasis Careers",
+      "hiring": "mass fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:mphasis"
+    },
+    {
+      "name": "Nagarro",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.nagarro.com/en/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Gurgaon",
+      "full_name": "Nagarro",
+      "portal": "Nagarro Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:nagarro"
+    },
+    {
+      "name": "NTT DATA",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://in.nttdata.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "NTT DATA",
+      "portal": "NTT DATA Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:ntt-data"
+    },
+    {
+      "name": "Persistent Systems",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.persistent.com",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Pune",
+      "full_name": "Persistent Systems",
+      "portal": "Persistent Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:persistent-systems"
+    },
+    {
+      "name": "PwC India",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.pwc.in/careers.html",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Kolkata",
+      "full_name": "PwC India",
+      "portal": "PwC Careers India",
+      "hiring": "off-campus / consulting",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:pwc-india"
+    },
+    {
+      "name": "Sonata Software",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.sonata-software.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "Sonata Software",
+      "portal": "Sonata Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:sonata-software"
+    },
+    {
+      "name": "Sutherland",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.sutherlandglobal.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Chennai",
+      "full_name": "Sutherland Global Services",
+      "portal": "Sutherland Careers",
+      "hiring": "mass fresher / BPO",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:sutherland"
+    },
+    {
+      "name": "Tata Elxsi",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.tataelxsi.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "Tata Elxsi",
+      "portal": "Tata Elxsi Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:tata-elxsi"
+    },
+    {
+      "name": "TCS",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.tcs.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Mumbai",
+      "full_name": "Tata Consultancy Services",
+      "portal": "TCS NextStep (nextstep.tcs.com)",
+      "hiring": "mass fresher / off-campus (NQT, CodeVita)",
+      "aliases": [
+        "Tata Consultancy Services"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:tcs"
+    },
+    {
+      "name": "Tech Mahindra",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.techmahindra.com",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Pune",
+      "full_name": "Tech Mahindra",
+      "portal": "Tech Mahindra Careers",
+      "hiring": "mass fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:tech-mahindra"
+    },
+    {
+      "name": "Teleperformance",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.teleperformance.com/en-us/careers/",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Gurgaon",
+      "full_name": "Teleperformance India",
+      "portal": "Teleperformance Careers",
+      "hiring": "mass fresher / BPO",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:teleperformance"
+    },
+    {
+      "name": "Thoughtworks",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.thoughtworks.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Pune",
+      "full_name": "Thoughtworks India",
+      "portal": "Thoughtworks Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:thoughtworks"
+    },
+    {
+      "name": "UST",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.ust.com/en/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Thiruvananthapuram",
+      "full_name": "UST Global",
+      "portal": "UST Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [
+        "UST Global"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:ust"
+    },
+    {
+      "name": "Virtusa",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.virtusa.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Hyderabad",
+      "full_name": "Virtusa",
+      "portal": "Virtusa Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:virtusa"
+    },
+    {
+      "name": "Wipro",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.wipro.com",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Bangalore",
+      "full_name": "Wipro Limited",
+      "portal": "Wipro Careers (careers.wipro.com)",
+      "hiring": "mass fresher / off-campus (Elite NTH, WILP)",
+      "aliases": [
+        "Wipro Limited"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:wipro"
+    },
+    {
+      "name": "WNS",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.wns.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Mumbai",
+      "full_name": "WNS Global Services",
+      "portal": "WNS Careers",
+      "hiring": "mass fresher / BPO",
+      "aliases": [],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:wns"
+    },
+    {
+      "name": "Zensar",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://www.zensar.com/careers",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Pune",
+      "full_name": "Zensar Technologies",
+      "portal": "Zensar Careers",
+      "hiring": "fresher / off-campus",
+      "aliases": [
+        "Zensar Technologies"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:zensar"
+    },
+    {
+      "name": "Zoho",
+      "ats": "custom",
+      "board": "",
+      "region": null,
+      "workday_host": null,
+      "careers_url": "https://careers.zohocorp.com",
+      "website": null,
+      "countries": [
+        "IN"
+      ],
+      "hq": "Chennai",
+      "full_name": "Zoho Corporation",
+      "portal": "Zoho Careers",
+      "hiring": "off-campus / fresher (Zoho Schools)",
+      "aliases": [
+        "Zoho Corporation"
+      ],
+      "source_repos": [
+        "mass-recruiters"
+      ],
+      "category": "india-mass-recruiter",
+      "id": "custom:zoho"
+    }
+  ]
+}

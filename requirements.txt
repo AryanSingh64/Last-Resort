@@ -1,0 +1,12 @@
+# career-ops-unified runtime deps (lightweight: registry build, health check, scanner, GUI)
+httpx>=0.28.0
+pyyaml>=6.0.1
+tqdm>=4.66.0
+flask>=3.0
+
+# --- optional, for the full multi-tier pipeline borrowed from career-ops-india ---
+# python-jobspy>=1.1.75      # LinkedIn/Indeed/Glassdoor/Naukri/Google scraping
+# feedparser>=6.0.11         # RSS tier
+# sqlalchemy>=2.0.36         # SQLite persistence
+# pydantic>=2.10.0
+# python-dotenv>=1.0.1
