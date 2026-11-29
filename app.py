@@ -171,14 +171,14 @@ def _load_watch_state() -> dict:
 
 
 _watch_state = _load_watch_state()
-db.init_db()
-if (_watch_state.get("mail") or {}).get("to_email") and (_watch_state.get("mail") or {}).get("smtp_pass"):
-    try:
+try:
+    db.init_db()
+    if (_watch_state.get("mail") or {}).get("to_email") and (_watch_state.get("mail") or {}).get("smtp_pass"):
         m_init = dict(_watch_state["mail"])
         m_init["opts"] = dict(_watch_state.get("opts") or _default_opts())
         db.upsert_sub(m_init)
-    except Exception:
-        pass
+except Exception:
+    pass
 _watch_runtime = {
     "status": "idle",
     "progress": 0,

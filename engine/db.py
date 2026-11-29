@@ -7,13 +7,31 @@ regardless of whether anyone has the website open.
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
+import tempfile
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = ROOT / "data" / "lastresort.db"
+
+
+def _resolve_db_path() -> Path:
+    if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+        return Path(tempfile.gettempdir()) / "lastresort.db"
+    data_dir = ROOT / "data"
+    try:
+        data_dir.mkdir(parents=True, exist_ok=True)
+        probe = data_dir / ".write_test"
+        probe.write_text("1", encoding="utf-8")
+        probe.unlink(missing_ok=True)
+        return data_dir / "lastresort.db"
+    except Exception:
+        return Path(tempfile.gettempdir()) / "lastresort.db"
+
+
+DB_PATH = _resolve_db_path()
 
 _db_lock = threading.Lock()
 _inited = False
