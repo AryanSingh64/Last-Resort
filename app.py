@@ -15,6 +15,7 @@ import json
 import os
 import smtplib
 import ssl
+import tempfile
 import threading
 import time
 import uuid
@@ -30,7 +31,11 @@ from engine.scanner import ALL_LOCATION_MODES, ALL_SOURCES, ROLE_TAG_KEYWORDS, S
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
 DATA = ROOT / "data"
-WATCH_PATH = DATA / "watch_state.json"
+WATCH_PATH = (
+    Path(tempfile.gettempdir()) / "watch_state.json"
+    if (os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"))
+    else (DATA / "watch_state.json")
+)
 
 app = Flask(__name__, static_folder=None)
 
@@ -767,6 +772,16 @@ def send_mail_now():
     sub = db.get_sub(to_email) if to_email else None
     ok, msg = _send_mail_digest(sub=sub, test_only=bool(body.get("test_only", False)), fresh_scan=False)
     return jsonify({"ok": ok, "message": msg}), (200 if ok else 400)
+
+
+@app.get("/api/mail/cron")
+def mail_cron():
+    """Trigger scheduled mail checks (for Vercel Cron or external cron services)."""
+    secret = os.environ.get("CRON_SECRET")
+    if secret and request.args.get("secret") != secret and request.headers.get("Authorization") != f"Bearer {secret}":
+        return jsonify({"ok": False, "error": "unauthorized"}), 401
+    _maybe_send_scheduled_mail()
+    return jsonify({"ok": True, "checked_subs": len(db.list_enabled_subs())})
 
 
 @app.get("/api/agent")

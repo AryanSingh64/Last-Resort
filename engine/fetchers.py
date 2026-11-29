@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import asyncio
 import html
 import json
 import re
@@ -49,7 +50,7 @@ async def fetch_ats(client: httpx.AsyncClient, e: dict) -> list[dict]:
     out: list[dict] = []
     try:
         if ats == "greenhouse":
-            r = await client.get(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true", timeout=30)
+            r = await client.get(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true", timeout=12)
             if r.status_code == 200:
                 for j in r.json().get("jobs", []):
                     out.append(_job("greenhouse", company, j.get("title"),
@@ -169,16 +170,24 @@ def _wellfound_parse(text: str) -> list[dict]:
 
 
 async def fetch_wellfound(client: httpx.AsyncClient, roles: list[str] | None = None) -> list[dict]:
-    out: list[dict] = []
-    for slug in (roles or WELLFOUND_ROLES):
+    async def one_role(slug: str) -> list[dict]:
         try:
-            r = await client.get(f"https://wellfound.com/role/l/{slug}/india",
-                                 headers={"User-Agent": UA, "Accept-Language": "en-IN,en;q=0.9"},
-                                 timeout=30)
+            r = await client.get(
+                f"https://wellfound.com/role/l/{slug}/india",
+                headers={"User-Agent": UA, "Accept-Language": "en-IN,en;q=0.9"},
+                timeout=12,
+            )
             if r.status_code == 200:
-                out.extend(_wellfound_parse(r.text))
+                return _wellfound_parse(r.text)
         except Exception:
-            continue
+            pass
+        return []
+
+    pages = await asyncio.gather(*[one_role(s) for s in (roles or WELLFOUND_ROLES)], return_exceptions=True)
+    out: list[dict] = []
+    for p in pages:
+        if isinstance(p, list):
+            out.extend(p)
     return out
 
 
@@ -355,29 +364,24 @@ async def fetch_workingnomads(client: httpx.AsyncClient) -> list[dict]:
 
 
 async def fetch_simplify(client: httpx.AsyncClient) -> list[dict]:
-    """Fetch active tech internships & new-grad roles from SimplifyJobs."""
+    """Fetch active tech internships & new-grad roles from SimplifyJobs in parallel."""
     urls = [
         ("internship", "https://raw.githubusercontent.com/SimplifyJobs/Summer2026-Internships/dev/.github/scripts/listings.json"),
-        ("internship", "https://raw.githubusercontent.com/SimplifyJobs/Summer2025-Internships/dev/.github/scripts/listings.json"),
         ("newgrad", "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json"),
     ]
-    out = []
-    seen_ids = set()
-    for kind, url in urls:
+
+    async def one_feed(kind: str, url: str) -> list[dict]:
+        res: list[dict] = []
         try:
-            r = await client.get(url, timeout=30)
+            r = await client.get(url, timeout=15)
             if r.status_code != 200:
-                continue
+                return res
             rows = r.json()
             if not isinstance(rows, list):
-                continue
+                return res
             active = [x for x in rows if x.get("active") and x.get("is_visible", True)]
             active.sort(key=lambda x: x.get("date_posted") or 0, reverse=True)
-            for x in active[:250]:
-                lid = x.get("id") or x.get("url")
-                if lid in seen_ids:
-                    continue
-                seen_ids.add(lid)
+            for x in active[:200]:
                 locs = x.get("locations") or []
                 loc = ", ".join(locs[:3]) if isinstance(locs, list) and locs else "Remote"
                 ts = x.get("date_posted")
@@ -388,10 +392,24 @@ async def fetch_simplify(client: httpx.AsyncClient) -> list[dict]:
                 spon = _s(x.get("sponsorship"))
                 desc = f"Category: {cat}. Sponsorship: {spon}.".strip()
                 jt = "Internship" if kind == "internship" else "New Grad"
-                out.append(_job("simplify", x.get("company_name"), x.get("title"),
+                res.append(_job("simplify", x.get("company_name"), x.get("title"),
                                 loc, x.get("url"), posted, desc, "simplify", "", jt))
         except Exception:
+            pass
+        return res
+
+    batches = await asyncio.gather(*[one_feed(k, u) for k, u in urls], return_exceptions=True)
+    out: list[dict] = []
+    seen_ids = set()
+    for batch in batches:
+        if not isinstance(batch, list):
             continue
+        for j in batch:
+            key = j.get("url") or (j.get("company", "") + "|" + j.get("title", ""))
+            if key in seen_ids:
+                continue
+            seen_ids.add(key)
+            out.append(j)
     return out
 
 
@@ -431,22 +449,29 @@ def _parse_wp_offcampus(source_name: str, posts: list[dict]) -> list[dict]:
 
 
 async def fetch_offcampus_mass(client: httpx.AsyncClient) -> list[dict]:
-    """Fetch Indian off-campus & mass-hiring drives from OffCampusJobs4u, FreshersNow, FreshersVoice."""
+    """Fetch Indian off-campus & mass-hiring drives in parallel."""
     feeds = [
         ("offcampusjobs4u", "https://offcampusjobs4u.com/wp-json/wp/v2/posts?per_page=35"),
         ("freshersnow", "https://www.freshersnow.com/wp-json/wp/v2/posts?per_page=35"),
         ("freshersvoice", "https://www.freshersvoice.com/wp-json/wp/v2/posts?per_page=35"),
     ]
-    out: list[dict] = []
-    for src, url in feeds:
+
+    async def one(src: str, url: str) -> list[dict]:
         try:
-            r = await client.get(url, timeout=25)
+            r = await client.get(url, timeout=12)
             if r.status_code == 200:
                 data = r.json()
                 if isinstance(data, list):
-                    out.extend(_parse_wp_offcampus(src, data))
+                    return _parse_wp_offcampus(src, data)
         except Exception:
-            continue
+            pass
+        return []
+
+    batches = await asyncio.gather(*[one(s, u) for s, u in feeds], return_exceptions=True)
+    out: list[dict] = []
+    for b in batches:
+        if isinstance(b, list):
+            out.extend(b)
     return out
 
 
@@ -564,29 +589,24 @@ async def fetch_workingnomads(client: httpx.AsyncClient) -> list[dict]:
 
 
 async def fetch_simplify(client: httpx.AsyncClient) -> list[dict]:
-    """Fetch active tech internships & new-grad roles from SimplifyJobs."""
+    """Fetch active tech internships & new-grad roles from SimplifyJobs in parallel."""
     urls = [
         ("internship", "https://raw.githubusercontent.com/SimplifyJobs/Summer2026-Internships/dev/.github/scripts/listings.json"),
-        ("internship", "https://raw.githubusercontent.com/SimplifyJobs/Summer2025-Internships/dev/.github/scripts/listings.json"),
         ("newgrad", "https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json"),
     ]
-    out = []
-    seen_ids = set()
-    for kind, url in urls:
+
+    async def one_feed(kind: str, url: str) -> list[dict]:
+        res: list[dict] = []
         try:
-            r = await client.get(url, timeout=30)
+            r = await client.get(url, timeout=15)
             if r.status_code != 200:
-                continue
+                return res
             rows = r.json()
             if not isinstance(rows, list):
-                continue
+                return res
             active = [x for x in rows if x.get("active") and x.get("is_visible", True)]
             active.sort(key=lambda x: x.get("date_posted") or 0, reverse=True)
-            for x in active[:250]:
-                lid = x.get("id") or x.get("url")
-                if lid in seen_ids:
-                    continue
-                seen_ids.add(lid)
+            for x in active[:200]:
                 locs = x.get("locations") or []
                 loc = ", ".join(locs[:3]) if isinstance(locs, list) and locs else "Remote"
                 ts = x.get("date_posted")
@@ -597,10 +617,24 @@ async def fetch_simplify(client: httpx.AsyncClient) -> list[dict]:
                 spon = _s(x.get("sponsorship"))
                 desc = f"Category: {cat}. Sponsorship: {spon}.".strip()
                 jt = "Internship" if kind == "internship" else "New Grad"
-                out.append(_job("simplify", x.get("company_name"), x.get("title"),
+                res.append(_job("simplify", x.get("company_name"), x.get("title"),
                                 loc, x.get("url"), posted, desc, "simplify", "", jt))
         except Exception:
+            pass
+        return res
+
+    batches = await asyncio.gather(*[one_feed(k, u) for k, u in urls], return_exceptions=True)
+    out: list[dict] = []
+    seen_ids = set()
+    for batch in batches:
+        if not isinstance(batch, list):
             continue
+        for j in batch:
+            key = j.get("url") or (j.get("company", "") + "|" + j.get("title", ""))
+            if key in seen_ids:
+                continue
+            seen_ids.add(key)
+            out.append(j)
     return out
 
 
@@ -640,20 +674,27 @@ def _parse_wp_offcampus(source_name: str, posts: list[dict]) -> list[dict]:
 
 
 async def fetch_offcampus_mass(client: httpx.AsyncClient) -> list[dict]:
-    """Fetch Indian off-campus & mass-hiring drives from OffCampusJobs4u, FreshersNow, FreshersVoice."""
+    """Fetch Indian off-campus & mass-hiring drives in parallel."""
     feeds = [
         ("offcampusjobs4u", "https://offcampusjobs4u.com/wp-json/wp/v2/posts?per_page=35"),
         ("freshersnow", "https://www.freshersnow.com/wp-json/wp/v2/posts?per_page=35"),
         ("freshersvoice", "https://www.freshersvoice.com/wp-json/wp/v2/posts?per_page=35"),
     ]
-    out: list[dict] = []
-    for src, url in feeds:
+
+    async def one(src: str, url: str) -> list[dict]:
         try:
-            r = await client.get(url, timeout=25)
+            r = await client.get(url, timeout=12)
             if r.status_code == 200:
                 data = r.json()
                 if isinstance(data, list):
-                    out.extend(_parse_wp_offcampus(src, data))
+                    return _parse_wp_offcampus(src, data)
         except Exception:
-            continue
+            pass
+        return []
+
+    batches = await asyncio.gather(*[one(s, u) for s, u in feeds], return_exceptions=True)
+    out: list[dict] = []
+    for b in batches:
+        if isinstance(b, list):
+            out.extend(b)
     return out

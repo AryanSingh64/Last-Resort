@@ -222,11 +222,11 @@ async def run_scan(opts: dict, progress=None, is_cancelled=None) -> dict:
     show_unverified = bool(opts.get("show_unverified", False))
     resume_text = (opts.get("resume_text") or "").strip()
     max_jobs = int(opts.get("max_jobs") or 0)
-    max_online = int(opts.get("max_online_checks") or 120)
+    max_online = int(opts.get("max_online_checks") or 40)
 
-    limits = httpx.Limits(max_connections=16, max_keepalive_connections=16)
+    limits = httpx.Limits(max_connections=32, max_keepalive_connections=24)
     headers = {"User-Agent": fetchers.UA}
-    sem = asyncio.Semaphore(10)
+    sem = asyncio.Semaphore(20)
 
     async with httpx.AsyncClient(headers=headers, limits=limits, follow_redirects=True) as client:
         progress(f"Contacting {len(sources)} sources...", 3)
@@ -332,7 +332,7 @@ async def run_scan(opts: dict, progress=None, is_cancelled=None) -> dict:
         online: dict[str, str] = {}
         if need_online:
             progress(f"Verifying {len(need_online)} unknown companies online...", 55)
-            osem = asyncio.Semaphore(6)
+            osem = asyncio.Semaphore(12)
             done = 0
 
             async def check(c):

@@ -8,7 +8,9 @@ phrase.  Known-good companies are never queried.
 from __future__ import annotations
 
 import json
+import os
 import re
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -17,7 +19,15 @@ import httpx
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-CACHE_PATH = DATA / "reputation_cache.json"
+
+
+def _resolve_cache_path() -> Path:
+    if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+        return Path(tempfile.gettempdir()) / "reputation_cache.json"
+    return DATA / "reputation_cache.json"
+
+
+CACHE_PATH = _resolve_cache_path()
 
 REPUTABLE_ATS = {"greenhouse", "lever", "ashby", "workable", "smartrecruiters",
                  "recruitee", "breezy", "personio", "teamtailor", "pinpoint", "jazzhr"}
@@ -135,7 +145,7 @@ def online_check(company: str, client: httpx.Client | None = None, ttl_days: int
             r = c.get("https://www.bing.com/search",
                       params={"q": q, "format": "rss", "count": "20"},
                       headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en;q=0.9"},
-                      timeout=20)
+                      timeout=8)
             if r.status_code == 200 and "<rss" in r.text:
                 root = ET.fromstring(r.text)
                 strong = 0
