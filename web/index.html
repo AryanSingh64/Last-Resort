@@ -179,6 +179,7 @@
   }
   button.secondary:hover:not(:disabled) { border-color: rgba(255, 255, 255, 0.55); opacity: 1; }
   button.secondary.on { border-color: var(--green); color: var(--green); }
+  button.danger:not(:disabled) { border-color: #f87171; color: #f87171; background: rgba(248, 113, 113, 0.12); }
   button.mini { padding: 4px 10px; font-size: 12px; font-weight: 500; }
   button:disabled { background: rgba(255,255,255,.12); color: var(--muted); border-color: transparent; cursor: not-allowed; }
 
@@ -395,6 +396,7 @@
 
   <div class="actions">
     <button id="go">SCAN NOW</button>
+    <button type="button" id="cancel_btn" class="secondary danger" disabled>CANCEL</button>
     <label style="margin:0;"><input id="auto_watch" type="checkbox" checked> Auto-update every <input id="watch_mins" type="number" value="15" min="1" max="180" style="width:58px; padding:4px 6px;"> mins</label>
     <button type="button" id="settings_btn" class="secondary">SETTINGS</button>
     <span id="watch_info" class="watch-info">Ready.</span>
@@ -500,6 +502,7 @@
 <script>
 const $ = id => document.getElementById(id);
 let manualScanning = false;
+let activeScanId = null;
 let watchEnabled = true;
 let currentJobs = [];
 let customRoles = [];
@@ -850,7 +853,8 @@ async function loadMailSettings() {
       if (raw) local = JSON.parse(raw);
     } catch (e) {}
 
-    const r = await fetch('/api/mail');
+    const qEmail = local && local.to_email ? ('?email=' + encodeURIComponent(local.to_email)) : '';
+    const r = await fetch('/api/mail' + qEmail);
     const srv = await r.json();
     const m = local || {};
     $('m_enabled').checked = !!m.enabled;
@@ -881,6 +885,7 @@ async function saveMailSettings() {
     mode: modeEl ? modeEl.value : 'interval',
     interval_minutes: parseInt($('m_interval').value || '60', 10),
     daily_time: $('m_time').value || '09:00',
+    opts: currentOpts(),
   };
   try { localStorage.setItem('lastresort_mail_v1', JSON.stringify(payload)); } catch (e) {}
   const pass = $('m_pass').value;
@@ -892,9 +897,10 @@ async function saveMailSettings() {
   });
   if (r.ok) {
     $('m_pass').value = '';
-    $('m_status').textContent = 'Settings saved.';
+    $('m_status').textContent = 'Settings saved to server DB.';
   } else {
-    $('m_status').textContent = 'Failed to save.';
+    const err = await r.json().catch(() => ({}));
+    $('m_status').textContent = err.error || 'Failed to save.';
   }
 }
 
@@ -904,7 +910,7 @@ async function sendMail(testOnly) {
   const r = await fetch('/api/mail/send', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ test_only: testOnly }),
+    body: JSON.stringify({ test_only: testOnly, to_email: $('m_to').value.trim() }),
   });
   const d = await r.json();
   $('m_status').textContent = d.message || (d.ok ? 'Sent.' : 'Failed.');
@@ -958,8 +964,11 @@ async function syncAutoWatch() {
 
 async function scan() {
   const btn = $('go');
+  const cbtn = $('cancel_btn');
   manualScanning = true;
+  activeScanId = null;
   btn.disabled = true;
+  cbtn.disabled = false;
   $('results').innerHTML = '';
   $('hidden-wrap').innerHTML = '';
   $('counts').textContent = '';
@@ -973,16 +982,28 @@ async function scan() {
       body: JSON.stringify(currentOpts()),
     });
     const { id } = await r.json();
+    activeScanId = id;
     poll(id);
   } catch (e) {
     setProgress(0, 'Error: ' + e);
     btn.disabled = false;
+    cbtn.disabled = true;
     manualScanning = false;
   }
 }
 
+async function cancelScan() {
+  if (!activeScanId) return;
+  $('cancel_btn').disabled = true;
+  $('status').textContent = 'Cancelling...';
+  try {
+    await fetch('/api/scan/' + activeScanId + '/cancel', { method: 'POST' });
+  } catch (e) {}
+}
+
 async function poll(id) {
   const btn = $('go');
+  const cbtn = $('cancel_btn');
   try {
     const r = await fetch('/api/scan/' + id);
     const job = await r.json();
@@ -991,13 +1012,25 @@ async function poll(id) {
     if (job.status === 'done') {
       render(job.result);
       btn.disabled = false;
+      cbtn.disabled = true;
+      activeScanId = null;
       manualScanning = false;
       refreshWatch();
+      return;
+    }
+    if (job.status === 'cancelled') {
+      setProgress(0, 'Scan cancelled.');
+      btn.disabled = false;
+      cbtn.disabled = true;
+      activeScanId = null;
+      manualScanning = false;
       return;
     }
     if (job.status === 'error') {
       $('status').textContent = 'Error: ' + (job.error || 'unknown');
       btn.disabled = false;
+      cbtn.disabled = true;
+      activeScanId = null;
       manualScanning = false;
       return;
     }
@@ -1039,6 +1072,7 @@ $('src_all').addEventListener('click', () => { document.querySelectorAll('.src')
 $('src_none').addEventListener('click', () => { document.querySelectorAll('.src').forEach(x => x.checked = false); saveUiPrefs(); });
 $('add_role_btn').addEventListener('click', addCustomRole);
 $('go').addEventListener('click', () => { saveUiPrefs(); scan(); });
+$('cancel_btn').addEventListener('click', cancelScan);
 $('auto_watch').addEventListener('change', syncAutoWatch);
 $('watch_mins').addEventListener('change', syncAutoWatch);
 $('query').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addCustomRole(); } });

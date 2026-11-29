@@ -9,6 +9,7 @@ __pycache__/
 data/jobs.json
 data/watch_state.json
 data/reputation_cache.json
+data/lastresort.db*
 data/source_status.json
 data/source_status.md
 data/source_status_*.json

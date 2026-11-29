@@ -24,6 +24,7 @@ from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
 
+from engine import db
 from engine.scanner import ALL_LOCATION_MODES, ALL_SOURCES, ROLE_TAG_KEYWORDS, SOURCE_LABELS, run_scan
 
 ROOT = Path(__file__).resolve().parent
@@ -170,6 +171,14 @@ def _load_watch_state() -> dict:
 
 
 _watch_state = _load_watch_state()
+db.init_db()
+if (_watch_state.get("mail") or {}).get("to_email") and (_watch_state.get("mail") or {}).get("smtp_pass"):
+    try:
+        m_init = dict(_watch_state["mail"])
+        m_init["opts"] = dict(_watch_state.get("opts") or _default_opts())
+        db.upsert_sub(m_init)
+    except Exception:
+        pass
 _watch_runtime = {
     "status": "idle",
     "progress": 0,
@@ -311,11 +320,12 @@ def _is_mass_or_top_hire(j: dict) -> bool:
     return False
 
 
-def _send_mail_digest(test_only: bool = False) -> tuple[bool, str]:
+def _send_mail_digest(sub: dict | None = None, test_only: bool = False, fresh_scan: bool = False) -> tuple[bool, str]:
     """Send structured HTML + text digest of mass hirings and >=60% ATS matches."""
     with _lock:
-        m = dict(_watch_state.get("mail") or _default_mail())
+        m = dict(sub or _watch_state.get("mail") or _default_mail())
         res = _watch_state.get("last_result") or {}
+        fallback_opts = dict(_watch_state.get("opts") or _default_opts())
 
     to_email = (m.get("to_email") or "").strip()
     smtp_host = (m.get("smtp_host") or "smtp.gmail.com").strip()
@@ -325,15 +335,29 @@ def _send_mail_digest(test_only: bool = False) -> tuple[bool, str]:
 
     if not to_email or not smtp_user or not smtp_pass:
         msg = "Missing email / SMTP user / app password."
-        with _lock:
-            _watch_state["mail"]["last_error"] = msg
+        if to_email:
+            db.update_sub_send_status(to_email, last_error=msg)
         return False, msg
 
+    if fresh_scan or not res.get("jobs"):
+        scan_opts = dict(fallback_opts)
+        if isinstance(m.get("opts"), dict) and m["opts"]:
+            scan_opts.update(m["opts"])
+        _tlog("MAIL", f"Running background scan for {to_email}...")
+        try:
+            res = asyncio.run(run_scan(scan_opts, lambda msg, pct=0: _tlog("MAIL_SCAN", f"({pct}%) {msg}")))
+            res, new_jobs, new_comps = _annotate_and_track(res)
+            _log_results_summary("MAIL_SCAN", res, new_jobs, new_comps)
+        except Exception as ex:  # noqa: BLE001
+            err_msg = f"Scan failed: {type(ex).__name__}: {ex}"
+            db.update_sub_send_status(to_email, last_error=err_msg)
+            return False, err_msg
+
     all_jobs = list(res.get("jobs") or [])
-    if not test_only and m.get("only_new", True):
-        new_only = [j for j in all_jobs if j.get("is_new")]
-        if new_only:
-            all_jobs = new_only
+    if not test_only and m.get("only_new", True) and all_jobs:
+        all_keys = [_job_key(j) for j in all_jobs]
+        unsent = db.filter_unsent_keys(to_email, all_keys)
+        all_jobs = [j for j in all_jobs if _job_key(j) in unsent]
 
     # Separate important mass hirings (always at top) and >= 60% ATS matches
     mass_jobs = [j for j in all_jobs if _is_mass_or_top_hire(j)]
@@ -351,6 +375,9 @@ def _send_mail_digest(test_only: bool = False) -> tuple[bool, str]:
     combined = (mass_jobs + ats_jobs)[:100]
 
     if not test_only and not combined:
+        now_iso = _now_iso()
+        today = datetime.now().strftime("%Y-%m-%d")
+        db.update_sub_send_status(to_email, last_sent_at=now_iso, last_sent_date=today)
         return True, "No new mass hirings or >=60% matches to email."
 
     msg_obj = EmailMessage()
@@ -439,6 +466,9 @@ def _send_mail_digest(test_only: bool = False) -> tuple[bool, str]:
                 srv.send_message(msg_obj)
         now_iso = _now_iso()
         today = datetime.now().strftime("%Y-%m-%d")
+        db.update_sub_send_status(to_email, last_sent_at=now_iso, last_sent_date=today)
+        if not test_only and combined:
+            db.mark_keys_sent(to_email, [_job_key(j) for j in combined])
         with _lock:
             _watch_state["mail"]["last_sent_at"] = now_iso
             _watch_state["mail"]["last_sent_date"] = today
@@ -449,6 +479,7 @@ def _send_mail_digest(test_only: bool = False) -> tuple[bool, str]:
         return True, ok_msg
     except Exception as ex:  # noqa: BLE001
         err_msg = f"{type(ex).__name__}: {ex}"
+        db.update_sub_send_status(to_email, last_error=err_msg)
         with _lock:
             _watch_state["mail"]["last_error"] = err_msg
             _save_watch_state()
@@ -457,30 +488,28 @@ def _send_mail_digest(test_only: bool = False) -> tuple[bool, str]:
 
 
 def _maybe_send_scheduled_mail() -> None:
-    with _lock:
-        m = dict(_watch_state.get("mail") or _default_mail())
-    if not m.get("enabled"):
-        return
-    mode = m.get("mode", "interval")
-    if mode == "daily_time":
-        target = (m.get("daily_time") or "09:00").strip()
-        now_local = datetime.now()
-        today = now_local.strftime("%Y-%m-%d")
-        if m.get("last_sent_date") == today:
-            return
-        if now_local.strftime("%H:%M") >= target:
-            _send_mail_digest(test_only=False)
-    else:
-        interval = max(1, int(m.get("interval_minutes") or 60))
-        last_sent = m.get("last_sent_at")
-        if last_sent:
-            try:
-                last_dt = datetime.strptime(last_sent, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-                if (datetime.now(timezone.utc) - last_dt).total_seconds() < interval * 60:
-                    return
-            except Exception:
-                pass
-        _send_mail_digest(test_only=False)
+    subs = db.list_enabled_subs()
+    for m in subs:
+        mode = m.get("mode", "interval")
+        if mode == "daily_time":
+            target = (m.get("daily_time") or "09:00").strip()
+            now_local = datetime.now()
+            today = now_local.strftime("%Y-%m-%d")
+            if m.get("last_sent_date") == today:
+                continue
+            if now_local.strftime("%H:%M") >= target:
+                _send_mail_digest(sub=m, test_only=False, fresh_scan=True)
+        else:
+            interval = max(1, int(m.get("interval_minutes") or 60))
+            last_sent = m.get("last_sent_at")
+            if last_sent:
+                try:
+                    last_dt = datetime.strptime(last_sent, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                    if (datetime.now(timezone.utc) - last_dt).total_seconds() < interval * 60:
+                        continue
+                except Exception:
+                    pass
+            _send_mail_digest(sub=m, test_only=False, fresh_scan=True)
 
 
 def _watch_loop() -> None:
@@ -525,6 +554,7 @@ def _new_job() -> str:
         _jobs[jid] = {
             "id": jid,
             "status": "queued",
+            "cancelled": False,
             "progress": 0,
             "message": "Queued",
             "logs": [f"[{_ts_label()}] Scan queued."],
@@ -533,6 +563,11 @@ def _new_job() -> str:
             "error": None,
         }
     return jid
+
+
+def _is_cancelled(jid: str) -> bool:
+    with _lock:
+        return bool((_jobs.get(jid) or {}).get("cancelled"))
 
 
 def _update(jid: str, **kw) -> None:
@@ -556,6 +591,8 @@ def _worker(jid: str, opts: dict) -> None:
     tag = f"SCAN:{jid[:6]}"
 
     def progress(message: str, pct: int = 0) -> None:
+        if _is_cancelled(jid):
+            return
         _tlog(tag, f"({pct}%) {message}")
         _update(jid, status="running", message=message, progress=int(pct))
         _append_log(jid, message)
@@ -564,7 +601,10 @@ def _worker(jid: str, opts: dict) -> None:
         _update(jid, status="running", message="Starting scan...", progress=1)
         _append_log(jid, "Starting manual scan...")
         _tlog(tag, f"Starting manual scan (query='{opts.get('query', '')}', role_tags={opts.get('role_tags')}, loc_modes={opts.get('location_modes')}, has_resume={bool(opts.get('resume_text'))})")
-        result = asyncio.run(run_scan(opts, progress))
+        result = asyncio.run(run_scan(opts, progress, is_cancelled=lambda: _is_cancelled(jid)))
+        if _is_cancelled(jid):
+            _tlog(tag, "Scan cancelled.")
+            return
         result, new_jobs, new_comps = _annotate_and_track(result)
         _log_results_summary(tag, result, new_jobs, new_comps)
         now_dt = datetime.now(timezone.utc)
@@ -580,6 +620,10 @@ def _worker(jid: str, opts: dict) -> None:
         )
         _append_log(jid, msg)
         _update(jid, status="done", progress=100, message=msg, result=result)
+    except asyncio.CancelledError:
+        _tlog(tag, "Scan cancelled by user.")
+        _append_log(jid, "Scan cancelled.")
+        _update(jid, status="cancelled", message="Scan cancelled.")
     except Exception as ex:  # noqa: BLE001
         _tlog(tag, f"ERROR: {type(ex).__name__}: {ex}")
         _append_log(jid, f"ERROR: {type(ex).__name__}: {ex}")
@@ -589,7 +633,9 @@ def _worker(jid: str, opts: dict) -> None:
 @app.get("/")
 def index():
     ensure_watcher_started()
-    return send_from_directory(WEB, "index.html")
+    resp = send_from_directory(WEB, "index.html")
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return resp
 
 
 @app.get("/api/sources")
@@ -659,12 +705,25 @@ def scan_status(jid: str):
         return jsonify(job)
 
 
+@app.post("/api/scan/<jid>/cancel")
+def cancel_scan(jid: str):
+    with _lock:
+        job = _jobs.get(jid)
+        if not job:
+            return jsonify({"error": "unknown scan id"}), 404
+        job["cancelled"] = True
+        if job["status"] in ("queued", "running"):
+            job["status"] = "cancelled"
+            job["message"] = "Scan cancelled."
+        return jsonify({"ok": True, "id": jid, "status": job["status"]})
+
+
 # --------------------------------------------------------------------------- AI Agent API
 @app.get("/api/mail")
 def get_mail():
-    with _lock:
-        m = dict(_watch_state.get("mail") or _default_mail())
-    # Never expose another user's email or SMTP credentials; browser localStorage owns local user mail
+    email = (request.args.get("email") or "").strip().lower()
+    sub = db.get_sub(email) if email else None
+    m = dict(sub) if sub else _default_mail()
     has_pass = bool(m.get("smtp_pass"))
     m["smtp_pass"] = ""
     m["to_email"] = ""
@@ -676,29 +735,37 @@ def get_mail():
 @app.post("/api/mail")
 def save_mail():
     body = request.get_json(silent=True) or {}
-    with _lock:
-        m = dict(_watch_state.get("mail") or _default_mail())
-        for k in ("enabled", "only_new"):
-            if k in body:
-                m[k] = bool(body[k])
-        for k in ("to_email", "smtp_host", "smtp_user", "mode", "daily_time"):
-            if k in body and body[k] is not None:
-                m[k] = str(body[k]).strip()
-        if body.get("smtp_pass"):
-            m["smtp_pass"] = str(body["smtp_pass"])
-        if "smtp_port" in body:
-            m["smtp_port"] = int(body["smtp_port"] or 587)
-        if "interval_minutes" in body:
-            m["interval_minutes"] = max(1, min(1440, int(body["interval_minutes"] or 60)))
-        _watch_state["mail"] = m
-        _save_watch_state()
-    return get_mail()
+    to_email = (body.get("to_email") or "").strip().lower()
+    if not to_email:
+        return jsonify({"ok": False, "error": "My Email is required"}), 400
+    payload = {
+        "to_email": to_email,
+        "smtp_host": (body.get("smtp_host") or "smtp.gmail.com").strip(),
+        "smtp_port": int(body.get("smtp_port") or 587),
+        "smtp_user": (body.get("smtp_user") or to_email).strip(),
+        "smtp_pass": body.get("smtp_pass") or "",
+        "mode": (body.get("mode") or "interval").strip(),
+        "interval_minutes": max(1, min(1440, int(body.get("interval_minutes") or 60))),
+        "daily_time": (body.get("daily_time") or "09:00").strip(),
+        "only_new": bool(body.get("only_new", True)),
+        "enabled": bool(body.get("enabled", False)),
+        "opts": _parse_opts(body["opts"]) if isinstance(body.get("opts"), dict) else None,
+    }
+    saved = db.upsert_sub(payload)
+    _watch_wake.set()
+    saved["smtp_pass"] = ""
+    saved["to_email"] = ""
+    saved["smtp_user"] = ""
+    saved["has_pass"] = bool(db.get_sub(to_email).get("smtp_pass"))
+    return jsonify(saved)
 
 
 @app.post("/api/mail/send")
 def send_mail_now():
     body = request.get_json(silent=True) or {}
-    ok, msg = _send_mail_digest(test_only=bool(body.get("test_only", False)))
+    to_email = (body.get("to_email") or "").strip().lower()
+    sub = db.get_sub(to_email) if to_email else None
+    ok, msg = _send_mail_digest(sub=sub, test_only=bool(body.get("test_only", False)), fresh_scan=False)
     return jsonify({"ok": ok, "message": msg}), (200 if ok else 400)
 
 

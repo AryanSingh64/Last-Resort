@@ -195,11 +195,14 @@ async def _fetch_group(client: httpx.AsyncClient, group: str, sem: asyncio.Semap
     return out
 
 
-async def run_scan(opts: dict, progress=None) -> dict:
+async def run_scan(opts: dict, progress=None, is_cancelled=None) -> dict:
     """Run full scan across selected sources, filter, verify online, and ATS-score."""
     if progress is None:
         def progress(msg, pct=0):
             pass
+    if is_cancelled is None:
+        def is_cancelled():
+            return False
 
     sources = [s for s in (opts.get("sources") or ALL_SOURCES) if s in SOURCE_LABELS] or list(ALL_SOURCES)
     query = (opts.get("query") or "").strip()
@@ -238,6 +241,9 @@ async def run_scan(opts: dict, progress=None) -> dict:
             per_source[g] = n
             if isinstance(r, list):
                 raw.extend(r)
+
+        if is_cancelled():
+            raise asyncio.CancelledError("Scan cancelled")
 
         progress(f"Fetched {len(raw)} postings. Classifying fresher/internship roles...", 35)
 
@@ -331,7 +337,11 @@ async def run_scan(opts: dict, progress=None) -> dict:
 
             async def check(c):
                 nonlocal done
+                if is_cancelled():
+                    return c, "unknown"
                 async with osem:
+                    if is_cancelled():
+                        return c, "unknown"
                     v = await asyncio.to_thread(reputation.online_check, c)
                 done += 1
                 progress(f"Online check ({done}/{len(need_online)}): {c} -> {v}",
@@ -339,6 +349,8 @@ async def run_scan(opts: dict, progress=None) -> dict:
                 return c, v
 
             pairs = await asyncio.gather(*[check(c) for c in need_online], return_exceptions=True)
+            if is_cancelled():
+                raise asyncio.CancelledError("Scan cancelled")
             for p in pairs:
                 if isinstance(p, tuple):
                     online[p[0]] = p[1]
