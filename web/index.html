@@ -857,7 +857,7 @@ async function loadMailSettings() {
     const r = await fetch('/api/mail' + qEmail);
     const srv = await r.json();
     const m = local || {};
-    $('m_enabled').checked = !!m.enabled;
+    $('m_enabled').checked = (typeof m.enabled === 'boolean') ? m.enabled : !!srv.enabled;
     $('m_only_new').checked = m.only_new !== false;
     $('m_to').value = m.to_email || '';
     $('m_host').value = m.smtp_host || srv.smtp_host || 'smtp.gmail.com';
@@ -873,7 +873,7 @@ async function loadMailSettings() {
   } catch (e) {}
 }
 
-async function saveMailSettings() {
+function saveMailLocal() {
   const modeEl = document.querySelector('input[name="m_mode"]:checked');
   const payload = {
     enabled: $('m_enabled').checked,
@@ -888,6 +888,11 @@ async function saveMailSettings() {
     opts: currentOpts(),
   };
   try { localStorage.setItem('lastresort_mail_v1', JSON.stringify(payload)); } catch (e) {}
+  return payload;
+}
+
+async function saveMailSettings() {
+  const payload = saveMailLocal();
   const pass = $('m_pass').value;
   if (pass) payload.smtp_pass = pass;
   const r = await fetch('/api/mail', {
@@ -1068,6 +1073,15 @@ $('clear_resume').addEventListener('click', clearResume);
 $('m_save').addEventListener('click', saveMailSettings);
 $('m_test').addEventListener('click', () => sendMail(true));
 $('m_send').addEventListener('click', () => sendMail(false));
+document.querySelectorAll('#m_enabled, #m_only_new, input[name="m_mode"]').forEach(el => {
+  el.addEventListener('change', () => {
+    saveMailLocal();
+    if ($('m_to').value.trim()) saveMailSettings();
+  });
+});
+['m_to', 'm_host', 'm_port', 'm_user', 'm_interval', 'm_time'].forEach(id => {
+  $(id).addEventListener('input', saveMailLocal);
+});
 $('src_all').addEventListener('click', () => { document.querySelectorAll('.src').forEach(x => x.checked = true); saveUiPrefs(); });
 $('src_none').addEventListener('click', () => { document.querySelectorAll('.src').forEach(x => x.checked = false); saveUiPrefs(); });
 $('add_role_btn').addEventListener('click', addCustomRole);
