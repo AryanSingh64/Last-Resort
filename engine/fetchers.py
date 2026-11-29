@@ -50,7 +50,7 @@ async def fetch_ats(client: httpx.AsyncClient, e: dict) -> list[dict]:
     out: list[dict] = []
     try:
         if ats == "greenhouse":
-            r = await client.get(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true", timeout=12)
+            r = await client.get(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true", timeout=7)
             if r.status_code == 200:
                 for j in r.json().get("jobs", []):
                     out.append(_job("greenhouse", company, j.get("title"),
@@ -175,7 +175,7 @@ async def fetch_wellfound(client: httpx.AsyncClient, roles: list[str] | None = N
             r = await client.get(
                 f"https://wellfound.com/role/l/{slug}/india",
                 headers={"User-Agent": UA, "Accept-Language": "en-IN,en;q=0.9"},
-                timeout=12,
+                timeout=7,
             )
             if r.status_code == 200:
                 return _wellfound_parse(r.text)
@@ -373,7 +373,7 @@ async def fetch_simplify(client: httpx.AsyncClient) -> list[dict]:
     async def one_feed(kind: str, url: str) -> list[dict]:
         res: list[dict] = []
         try:
-            r = await client.get(url, timeout=15)
+            r = await client.get(url, timeout=8)
             if r.status_code != 200:
                 return res
             rows = r.json()
@@ -458,7 +458,7 @@ async def fetch_offcampus_mass(client: httpx.AsyncClient) -> list[dict]:
 
     async def one(src: str, url: str) -> list[dict]:
         try:
-            r = await client.get(url, timeout=12)
+            r = await client.get(url, timeout=7)
             if r.status_code == 200:
                 data = r.json()
                 if isinstance(data, list):
@@ -598,7 +598,7 @@ async def fetch_simplify(client: httpx.AsyncClient) -> list[dict]:
     async def one_feed(kind: str, url: str) -> list[dict]:
         res: list[dict] = []
         try:
-            r = await client.get(url, timeout=15)
+            r = await client.get(url, timeout=8)
             if r.status_code != 200:
                 return res
             rows = r.json()
@@ -683,7 +683,7 @@ async def fetch_offcampus_mass(client: httpx.AsyncClient) -> list[dict]:
 
     async def one(src: str, url: str) -> list[dict]:
         try:
-            r = await client.get(url, timeout=12)
+            r = await client.get(url, timeout=7)
             if r.status_code == 200:
                 data = r.json()
                 if isinstance(data, list):

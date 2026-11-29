@@ -145,7 +145,7 @@ def online_check(company: str, client: httpx.Client | None = None, ttl_days: int
             r = c.get("https://www.bing.com/search",
                       params={"q": q, "format": "rss", "count": "20"},
                       headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en;q=0.9"},
-                      timeout=8)
+                      timeout=5)
             if r.status_code == 200 and "<rss" in r.text:
                 root = ET.fromstring(r.text)
                 strong = 0

@@ -1040,7 +1040,7 @@ async function poll(id) {
       return;
     }
   } catch (e) {}
-  setTimeout(() => poll(id), 1000);
+  setTimeout(() => poll(id), 400);
 }
 
 try {

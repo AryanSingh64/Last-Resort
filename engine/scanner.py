@@ -145,12 +145,10 @@ def _query_ok(j: dict, query: str, role_tags: list[str]) -> bool:
     return False
 
 
-async def _fetch_group(client: httpx.AsyncClient, group: str, sem: asyncio.Semaphore,
-                       progress) -> list[dict]:
+async def _fetch_group(client: httpx.AsyncClient, group: str, sem: asyncio.Semaphore) -> list[dict]:
     out: list[dict] = []
     if group == "ats_india":
         boards = _load_india_boards()
-        progress(f"Fetching {len(boards)} India ATS boards...", 5)
 
         async def one(e):
             async with sem:
@@ -161,37 +159,25 @@ async def _fetch_group(client: httpx.AsyncClient, group: str, sem: asyncio.Semap
             if isinstance(r, list):
                 out.extend(r)
     elif group == "offcampus_mass":
-        progress("Fetching Off-Campus & Mass Hirings (OffCampusJobs4u, FreshersNow, FreshersVoice)...", 5)
         out.extend(await fetchers.fetch_offcampus_mass(client))
     elif group == "wellfound":
-        progress("Fetching Wellfound role pages...", 5)
         out.extend(await fetchers.fetch_wellfound(client))
     elif group == "simplify":
-        progress("Fetching SimplifyJobs (Internships & New Grad)...", 5)
         out.extend(await fetchers.fetch_simplify(client))
     elif group == "remotive":
-        progress("Fetching Remotive...", 5)
         out.extend(await fetchers.fetch_remotive(client))
     elif group == "arbeitnow":
-        progress("Fetching Arbeitnow...", 5)
         out.extend(await fetchers.fetch_arbeitnow(client))
     elif group == "himalayas":
-        progress("Fetching Himalayas...", 5)
         out.extend(await fetchers.fetch_himalayas(client))
     elif group == "remoteok":
-        progress("Fetching RemoteOK...", 5)
         out.extend(await fetchers.fetch_remoteok(client))
     elif group == "jobicy":
-        progress("Fetching Jobicy...", 5)
         out.extend(await fetchers.fetch_jobicy(client))
     elif group == "weworkremotely":
-        progress("Fetching WeWorkRemotely...", 5)
         out.extend(await fetchers.fetch_weworkremotely(client))
     elif group == "workingnomads":
-        progress("Fetching Working Nomads...", 5)
         out.extend(await fetchers.fetch_workingnomads(client))
-
-    progress(f"{SOURCE_LABELS.get(group, group)}: fetched {len(out)} postings.", 25)
     return out
 
 
@@ -222,30 +208,35 @@ async def run_scan(opts: dict, progress=None, is_cancelled=None) -> dict:
     show_unverified = bool(opts.get("show_unverified", False))
     resume_text = (opts.get("resume_text") or "").strip()
     max_jobs = int(opts.get("max_jobs") or 0)
-    max_online = int(opts.get("max_online_checks") or 40)
+    max_online = int(opts.get("max_online_checks") or 25)
 
-    limits = httpx.Limits(max_connections=32, max_keepalive_connections=24)
+    limits = httpx.Limits(max_connections=40, max_keepalive_connections=24)
     headers = {"User-Agent": fetchers.UA}
-    sem = asyncio.Semaphore(20)
+    sem = asyncio.Semaphore(24)
 
-    async with httpx.AsyncClient(headers=headers, limits=limits, follow_redirects=True) as client:
-        progress(f"Contacting {len(sources)} sources...", 3)
-        group_results = await asyncio.gather(
-            *[_fetch_group(client, g, sem, progress) for g in sources],
-            return_exceptions=True,
-        )
+    async with httpx.AsyncClient(headers=headers, limits=limits, follow_redirects=True, timeout=8.0) as client:
+        progress(f"Contacting {len(sources)} sources...", 5)
+        done_src = 0
         raw: list[dict] = []
         per_source: dict[str, int] = {}
-        for g, r in zip(sources, group_results):
-            n = len(r) if isinstance(r, list) else 0
+
+        async def fetch_tracked(g: str):
+            nonlocal done_src
+            res = await _fetch_group(client, g, sem)
+            done_src += 1
+            n = len(res) if isinstance(res, list) else 0
             per_source[g] = n
-            if isinstance(r, list):
-                raw.extend(r)
+            if isinstance(res, list):
+                raw.extend(res)
+            pct = 5 + int(55 * done_src / max(1, len(sources)))
+            progress(f"Fetched {SOURCE_LABELS.get(g, g)} ({n} jobs) [{done_src}/{len(sources)}]", pct)
+
+        await asyncio.gather(*[fetch_tracked(g) for g in sources], return_exceptions=True)
 
         if is_cancelled():
             raise asyncio.CancelledError("Scan cancelled")
 
-        progress(f"Fetched {len(raw)} postings. Classifying fresher/internship roles...", 35)
+        progress(f"Fetched {len(raw)} postings. Classifying fresher/internship roles...", 63)
 
         # 1. fresher / internship classification
         fresher_jobs: list[dict] = []
@@ -283,10 +274,10 @@ async def run_scan(opts: dict, progress=None, is_cancelled=None) -> dict:
         if len(uniq) == 0 and len(fresher_jobs) > 0:
             progress(
                 f"0 of {len(fresher_jobs)} fresher/internship roles matched your role/location filters.",
-                50,
+                70,
             )
         else:
-            progress(f"{len(uniq)} fresher/internship roles matched filters. Checking for spam/scams...", 50)
+            progress(f"{len(uniq)} fresher/internship roles matched filters. Checking for spam/scams...", 70)
         deduped_count = len(uniq)
 
         # 4. scam heuristics on the posting itself
@@ -331,7 +322,7 @@ async def run_scan(opts: dict, progress=None, is_cancelled=None) -> dict:
                        if base[c]["status"] == "unverified" and verify_online][:max_online]
         online: dict[str, str] = {}
         if need_online:
-            progress(f"Verifying {len(need_online)} unknown companies online...", 55)
+            progress(f"Verifying {len(need_online)} unknown companies online...", 72)
             osem = asyncio.Semaphore(12)
             done = 0
 
@@ -345,7 +336,7 @@ async def run_scan(opts: dict, progress=None, is_cancelled=None) -> dict:
                     v = await asyncio.to_thread(reputation.online_check, c)
                 done += 1
                 progress(f"Online check ({done}/{len(need_online)}): {c} -> {v}",
-                         55 + int(30 * done / max(1, len(need_online))))
+                         72 + int(20 * done / max(1, len(need_online))))
                 return c, v
 
             pairs = await asyncio.gather(*[check(c) for c in need_online], return_exceptions=True)
