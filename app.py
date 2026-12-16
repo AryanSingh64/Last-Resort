@@ -23,9 +23,9 @@ from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from pathlib import Path
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request, send_file, send_from_directory
 
-from engine import db
+from engine import db, eligibility, profile_store, resume_gen, tailor
 from engine.scanner import ALL_LOCATION_MODES, ALL_SOURCES, ROLE_TAG_KEYWORDS, SOURCE_LABELS, run_scan
 
 ROOT = Path(__file__).resolve().parent
@@ -928,6 +928,184 @@ def agent_reset():
         _save_watch_state()
     _tlog("AGENT", f"Reset state: {body}")
     return jsonify({"ok": True, "tracked_jobs": len(_watch_state["seen_jobs"]), "tracked_companies": len(_watch_state["seen_companies"])})
+
+
+# --------------------------------------------------------------------------- Workstation API
+@app.get("/api/profile")
+def api_get_profile():
+    p = profile_store.load_profile()
+    # Mask API key in GET
+    cfg = dict(p.get("settings") or {})
+    cfg["has_api_key"] = bool(cfg.get("ai_api_key"))
+    cfg["ai_api_key"] = ""
+    p["settings"] = cfg
+    return jsonify(p)
+
+
+@app.put("/api/profile")
+def api_save_profile():
+    body = request.get_json(silent=True) or {}
+    if isinstance(body.get("settings"), dict) and not body["settings"].get("ai_api_key"):
+        # Preserve existing API key if blank
+        cur_key = (profile_store.load_profile().get("settings") or {}).get("ai_api_key", "")
+        body["settings"]["ai_api_key"] = cur_key
+    saved = profile_store.save_profile(body)
+    cfg = dict(saved.get("settings") or {})
+    cfg["has_api_key"] = bool(cfg.get("ai_api_key"))
+    cfg["ai_api_key"] = ""
+    saved["settings"] = cfg
+    return jsonify(saved)
+
+
+@app.post("/api/jobs/analyze")
+def api_analyze_job():
+    job = request.get_json(silent=True) or {}
+    profile = profile_store.load_profile()
+    jd_info = eligibility.extract_jd_info(job.get("company", ""), job.get("title", ""), job.get("description", ""))
+    analysis = eligibility.check_eligibility(jd_info, profile)
+    return jsonify(analysis)
+
+
+@app.post("/api/resumes/generate")
+def api_generate_resume():
+    job = request.get_json(silent=True) or {}
+    profile = profile_store.load_profile()
+    res = tailor.tailor_resume(job, profile)
+    analysis = res["analysis"]
+    tailored = res["tailored"]
+
+    jk = _job_key(job)
+    ver = db.next_resume_version(jk)
+    files = resume_gen.build_and_save_resume(job, tailored, profile, analysis, version=ver)
+    rid = uuid.uuid4().hex[:12]
+    rec = db.save_resume_record({
+        "id": rid,
+        "job_key": jk,
+        "company": job.get("company") or "Company",
+        "title": job.get("title") or "Role",
+        "content": tailored,
+        "analysis": analysis,
+        "tex_path": files["tex_path"],
+        "pdf_path": files["pdf_path"],
+        "folder_path": files["folder_path"],
+        "compiler": files["compiler"],
+        "version": ver,
+    })
+    db.upsert_application({
+        "id": uuid.uuid4().hex[:12],
+        "job_key": jk,
+        "company": job.get("company") or "Company",
+        "title": job.get("title") or "Role",
+        "location": job.get("location") or "",
+        "url": job.get("url") or "",
+        "source": job.get("source") or "",
+        "jd_text": job.get("description") or "",
+        "resume_id": rid,
+        "pdf_path": files["pdf_path"],
+        "status": "ready",
+    })
+    _tlog("RESUME", f"Generated v{ver} ({files['compiler']}) -> {files['pdf_path']}")
+    return jsonify(rec)
+
+
+@app.put("/api/resumes/<rid>")
+def api_update_resume(rid: str):
+    existing = db.get_resume_record(rid)
+    if not existing:
+        return jsonify({"error": "resume not found"}), 404
+    body = request.get_json(silent=True) or {}
+    profile = profile_store.load_profile()
+    validated = tailor.validate_tailored(body, profile)
+    job = {"company": existing["company"], "title": existing["title"], "description": ""}
+    files = resume_gen.build_and_save_resume(
+        job, validated, profile, existing.get("analysis") or {}, version=existing.get("version") or 1
+    )
+    rec = db.save_resume_record({
+        "id": rid,
+        "job_key": existing["job_key"],
+        "company": existing["company"],
+        "title": existing["title"],
+        "content": validated,
+        "analysis": existing.get("analysis") or {},
+        "tex_path": files["tex_path"],
+        "pdf_path": files["pdf_path"],
+        "folder_path": files["folder_path"],
+        "compiler": files["compiler"],
+        "version": existing.get("version") or 1,
+    })
+    return jsonify(rec)
+
+
+@app.get("/api/resumes")
+def api_list_resumes():
+    return jsonify({"resumes": db.list_resumes()})
+
+
+@app.get("/api/resumes/<rid>/pdf")
+def api_get_resume_pdf(rid: str):
+    rec = db.get_resume_record(rid)
+    if not rec:
+        return jsonify({"error": "resume not found"}), 404
+    pdf_path = Path(rec["pdf_path"])
+    if not pdf_path.exists():
+        return jsonify({"error": "pdf file missing on disk"}), 404
+    as_dl = request.args.get("download") in ("1", "true")
+    return send_file(str(pdf_path), mimetype="application/pdf", as_attachment=as_dl, download_name=pdf_path.name)
+
+
+@app.post("/api/resumes/<rid>/open-folder")
+def api_open_resume_folder(rid: str):
+    rec = db.get_resume_record(rid)
+    if not rec:
+        return jsonify({"error": "resume not found"}), 404
+    folder = Path(rec["pdf_path"]).parent
+    if not folder.exists():
+        return jsonify({"error": "folder not found"}), 404
+    try:
+        if os.name == "nt":
+            os.startfile(str(folder))  # noqa: S606
+        else:
+            import subprocess
+            subprocess.Popen(["xdg-open", str(folder)])  # noqa: S603,S607
+        return jsonify({"ok": True, "folder": str(folder)})
+    except Exception as ex:
+        return jsonify({"ok": False, "error": str(ex), "folder": str(folder)}), 500
+
+
+@app.get("/api/applications")
+def api_list_applications():
+    return jsonify({"applications": db.list_applications()})
+
+
+@app.post("/api/applications")
+def api_save_application():
+    body = request.get_json(silent=True) or {}
+    jk = body.get("job_key") or _job_key(body)
+    rec = db.upsert_application({
+        "id": uuid.uuid4().hex[:12],
+        "job_key": jk,
+        "company": body.get("company") or "",
+        "title": body.get("title") or "",
+        "location": body.get("location") or "",
+        "url": body.get("url") or "",
+        "source": body.get("source") or "",
+        "jd_text": body.get("jd_text") or body.get("description") or "",
+        "resume_id": body.get("resume_id") or "",
+        "pdf_path": body.get("pdf_path") or "",
+        "status": body.get("status") or "saved",
+        "notes": body.get("notes") or "",
+        "recruiter": body.get("recruiter") or "",
+    })
+    return jsonify(rec)
+
+
+@app.patch("/api/applications/<aid>")
+def api_patch_application(aid: str):
+    body = request.get_json(silent=True) or {}
+    rec = db.update_application(aid, body)
+    if not rec:
+        return jsonify({"error": "application not found"}), 404
+    return jsonify(rec)
 
 
 def main() -> None:

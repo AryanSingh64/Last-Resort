@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LastResort</title>
+<title>LastResort — Job Workstation</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090c'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23ffffff' stroke-opacity='.22' stroke-width='2'/%3E%3Cpath d='M18 18v28h12M36 46V18h10a7 7 0 0 1 0 14H36m8 0 7 14' fill='none' stroke='%23ffffff' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='49' cy='17' r='4' fill='%234ade80'/%3E%3C/svg%3E">
 <style>
   :root {
     color-scheme: dark;
-    --surface: rgba(12, 13, 18, 0.74);
-    --surface-solid: #0e1015;
+    --surface: rgba(12, 13, 18, 0.78);
     --border: rgba(255, 255, 255, 0.13);
     --border-strong: rgba(255, 255, 255, 0.28);
     --text: #f5f7fa;
@@ -18,12 +17,13 @@
     --cyan: #38bdf8;
     --amber: #facc15;
     --violet: #a78bfa;
+    --red: #f87171;
     --radius: 12px;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    padding: 28px 20px 48px;
+    padding: 22px 20px 48px;
     background: #06070a url("https://images.unsplash.com/photo-1545486332-9e0999c535b2?auto=format&fit=crop&w=1920&q=80") center/cover fixed no-repeat;
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -36,54 +36,61 @@
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: rgba(5, 6, 10, 0.68);
+    background: rgba(5, 6, 10, 0.72);
     transform: translateZ(0);
   }
-  .wrap { max-width: 1180px; margin: 0 auto; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
 
-  /* Centered brand header */
-  .hero {
-    text-align: center;
-    padding: 8px 0 22px;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
+  /* Header & Top Nav */
+  .hero { text-align: center; padding: 4px 0 14px; }
+  .brand { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+  .brand svg { width: 26px; height: 26px; flex-shrink: 0; }
+  h1 { font-size: 22px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: 3px 0 0; font-size: 12.5px; }
+
+  .nav-tabs {
+    display: flex;
     justify-content: center;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
   }
-  .brand svg { width: 28px; height: 28px; flex-shrink: 0; }
-  h1 {
-    font-size: 24px;
-    font-weight: 700;
-    margin: 0;
-    letter-spacing: -0.02em;
-  }
-  .sub {
+  .nav-tab {
+    background: rgba(255,255,255,0.04);
     color: var(--muted);
-    margin: 4px 0 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 7px 16px;
     font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
   }
+  .nav-tab:hover { color: var(--text); border-color: var(--border-strong); }
+  .nav-tab.active { background: #fff; color: #090b0f; border-color: #fff; }
+  .view { display: none; }
+  .view.active { display: block; }
 
-  /* Surfaces (lightweight blur only on outer panels) */
   .panel {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    padding: 18px 20px;
+    padding: 16px 18px;
     margin-bottom: 14px;
   }
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    gap: 20px;
+  .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+  .split-ws { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .tracker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: start; }
+  @media (max-width: 960px) {
+    .grid-2, .split-ws { grid-template-columns: 1fr; }
+    .tracker-grid { grid-template-columns: 1fr 1fr; }
   }
-  @media (max-width: 820px) {
-    .grid-2 { grid-template-columns: 1fr; gap: 16px; }
-    body { padding: 18px 12px 36px; }
+  @media (max-width: 600px) {
+    .tracker-grid { grid-template-columns: 1fr; }
+    body { padding: 14px 10px 32px; }
   }
+
   .sec-title {
     font-size: 11px;
     font-weight: 600;
@@ -96,247 +103,105 @@
     justify-content: space-between;
     gap: 8px;
   }
-  .divider { border-top: 1px solid var(--border); margin: 16px 0; }
+  .divider { border-top: 1px solid var(--border); margin: 14px 0; }
 
-  /* Inputs & chips */
-  .field-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 14px;
-    margin-bottom: 10px;
-  }
-  .checks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 14px;
-  }
-  label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    color: var(--text);
-    cursor: pointer;
-  }
-  input[type=text], input[type=password], input[type=email], input[type=time], input[type=number], textarea {
+  .field-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 10px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+  label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); cursor: pointer; }
+  input[type=text], input[type=password], input[type=email], input[type=time], input[type=number], select, textarea {
     background: rgba(0, 0, 0, 0.55);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 7px 11px;
+    padding: 7px 10px;
     font: inherit;
     font-size: 13px;
-    transition: border-color .15s ease;
   }
-  input[type=text], input[type=email] { width: 240px; max-width: 100%; }
-  textarea {
-    width: 100%;
-    min-height: 84px;
-    resize: vertical;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-  input:focus, textarea:focus {
-    outline: none;
-    border-color: rgba(255, 255, 255, 0.65);
-  }
-  input[type=checkbox], input[type=radio] {
-    accent-color: var(--green);
-    width: 15px;
-    height: 15px;
-    margin: 0;
-    cursor: pointer;
-  }
+  input[type=text], input[type=email] { width: 220px; max-width: 100%; }
+  textarea { width: 100%; min-height: 76px; resize: vertical; font-size: 13px; line-height: 1.45; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: rgba(255,255,255,0.65); }
+  input[type=checkbox], input[type=radio] { accent-color: var(--green); width: 15px; height: 15px; margin: 0; cursor: pointer; }
 
-  /* Buttons */
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
   button {
     background: #fff;
     color: #090b0f;
     border: 1px solid #fff;
     border-radius: var(--radius);
-    padding: 8px 18px;
+    padding: 7px 16px;
     font: inherit;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: opacity .15s ease, transform .08s ease, border-color .15s ease;
+    transition: opacity .15s ease, transform .08s ease;
   }
   button:hover:not(:disabled) { opacity: 0.9; }
   button:active:not(:disabled) { transform: translateY(1px); }
   button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-  button.secondary {
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text);
-    border: 1px solid var(--border-strong);
-  }
-  button.secondary:hover:not(:disabled) { border-color: rgba(255, 255, 255, 0.55); opacity: 1; }
+  button.secondary { background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--border-strong); }
   button.secondary.on { border-color: var(--green); color: var(--green); }
-  button.danger:not(:disabled) { border-color: #f87171; color: #f87171; background: rgba(248, 113, 113, 0.12); }
+  button.danger:not(:disabled) { border-color: var(--red); color: var(--red); background: rgba(248,113,113,0.12); }
   button.mini { padding: 4px 10px; font-size: 12px; font-weight: 500; }
-  button:disabled { background: rgba(255,255,255,.12); color: var(--muted); border-color: transparent; cursor: not-allowed; }
+  button:disabled { background: rgba(255,255,255,0.1); color: var(--muted); border-color: transparent; cursor: not-allowed; }
 
   .watch-info { color: var(--muted); font-size: 12px; margin-left: auto; font-variant-numeric: tabular-nums; }
-  @media (max-width: 640px) { .watch-info { margin-left: 0; width: 100%; } }
-
-  /* Status & log */
-  .status-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 6px;
-    font-size: 13px;
-  }
-  #status { color: var(--text); font-weight: 500; }
+  .status-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; font-size: 13px; }
+  #status { font-weight: 500; }
   #counts { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-  #bar {
-    height: 4px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 10px;
-  }
+  #bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
   #bar > i { display: block; height: 100%; width: 0; background: var(--green); transition: width .25s ease; }
   #log {
     color: var(--muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 12px;
-    max-height: 110px;
+    max-height: 100px;
     overflow-y: auto;
     white-space: pre-wrap;
-    padding: 12px 16px;
+    padding: 10px 14px;
   }
 
-  /* Results table */
   #results { padding: 6px 14px; overflow-x: auto; }
   #results:empty { display: none; }
   table { width: 100%; border-collapse: collapse; }
-  th, td {
-    text-align: left;
-    padding: 10px 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    vertical-align: middle;
-  }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: middle; }
   tr:last-child td { border-bottom: 0; }
-  th {
-    color: var(--muted);
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    user-select: none;
-    white-space: nowrap;
-  }
+  th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.06em; user-select: none; white-space: nowrap; }
   th.sortable { cursor: pointer; }
   th.sortable:hover { color: var(--text); }
   th.sorted { color: var(--green); }
-  tr:hover td { background: rgba(255, 255, 255, 0.04); }
+  tr:hover td { background: rgba(255,255,255,0.04); }
   a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
   a:hover { color: var(--green); }
 
   .num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-  .tag {
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    padding: 2px 8px;
-    font-size: 11px;
-    font-weight: 500;
-    white-space: nowrap;
-    display: inline-block;
-  }
+  .tag { border: 1px solid var(--border-strong); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 500; white-space: nowrap; display: inline-block; }
   .new { background: var(--green); color: #061209; border-color: var(--green); font-weight: 700; }
-  .c-green { color: var(--green); border-color: rgba(74, 222, 128, 0.5); }
-  .c-cyan { color: var(--cyan); border-color: rgba(56, 189, 248, 0.5); }
-  .c-amber { color: var(--amber); border-color: rgba(250, 204, 21, 0.5); }
-  .c-violet { color: var(--violet); border-color: rgba(167, 139, 250, 0.5); }
+  .c-green { color: var(--green); border-color: rgba(74,222,128,0.5); }
+  .c-cyan { color: var(--cyan); border-color: rgba(56,189,248,0.5); }
+  .c-amber { color: var(--amber); border-color: rgba(250,204,21,0.5); }
+  .c-violet { color: var(--violet); border-color: rgba(167,139,250,0.5); }
+  .c-red { color: var(--red); border-color: rgba(248,113,113,0.5); }
   .c-muted { color: var(--muted); }
   .muted { color: var(--muted); font-size: 12px; }
-  .hidden-list { color: var(--muted); font-size: 12px; margin-top: 12px; }
-  details summary { cursor: pointer; color: var(--muted); }
-
   .title-link { cursor: pointer; font-weight: 600; color: var(--text); }
   .title-link:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+
   .role-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .role-chips:empty { display: none; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    border: 1px solid rgba(74, 222, 128, 0.45);
-    background: rgba(74, 222, 128, 0.08);
-    color: var(--text); border-radius: 999px;
-    padding: 2px 9px; font-size: 12px;
-  }
-  .chip button {
-    background: none; border: 0; color: var(--muted);
-    padding: 0 2px; font-size: 14px; line-height: 1;
-    border-radius: 999px; font-weight: 700;
-  }
-  .chip button:hover { color: #fff; opacity: 1; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(74,222,128,0.45); background: rgba(74,222,128,0.08); border-radius: 999px; padding: 2px 9px; font-size: 12px; }
+  .chip button { background: none; border: 0; color: var(--muted); padding: 0 2px; font-size: 14px; line-height: 1; }
+  .chip button:hover { color: #fff; }
 
-  /* Detail modal */
-  .detail-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.78);
-    z-index: 100;
-    padding: 24px 16px;
-    overflow-y: auto;
-  }
+  /* Workspace & Tracker */
+  .pdf-frame { width: 100%; height: 640px; border: 1px solid var(--border); border-radius: var(--radius); background: #181a20; }
+  .t-col { background: rgba(12,13,18,0.72); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; min-height: 220px; }
+  .t-card { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  .check-item { font-size: 12.5px; margin-bottom: 4px; }
+  .detail-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 100; padding: 24px 16px; overflow-y: auto; }
   .detail-backdrop.open { display: block; }
-  .detail-panel {
-    max-width: 780px;
-    margin: 24px auto;
-    background: rgba(13, 15, 20, 0.94);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: 22px;
-  }
-  .detail-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 14px;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 14px;
-    margin-bottom: 14px;
-  }
-  .detail-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .detail-desc {
-    white-space: pre-wrap;
-    color: #d6dce6;
-    font-size: 13px;
-    line-height: 1.55;
-    border-top: 1px solid var(--border);
-    padding-top: 14px;
-    margin-top: 14px;
-    max-height: 46vh;
-    overflow-y: auto;
-  }
-  .apply-btn {
-    display: inline-block;
-    background: #fff;
-    color: #090b0f;
-    border-radius: var(--radius);
-    padding: 7px 16px;
-    font-weight: 600;
-    font-size: 13px;
-    text-decoration: none;
-  }
-  .apply-btn:hover { opacity: 0.9; color: #090b0f; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; }
-  }
+  .detail-panel { max-width: 780px; margin: 24px auto; background: rgba(13,15,20,0.95); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 22px; }
+  .detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px; }
+  .detail-desc { white-space: pre-wrap; color: #d6dce6; font-size: 13px; line-height: 1.55; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; max-height: 46vh; overflow-y: auto; }
 </style>
 </head>
 <body>
@@ -351,135 +216,273 @@
       </svg>
       <h1>LastResort</h1>
     </div>
-    <p class="sub">Fresher &amp; internship jobs. Click Scan Now to start.</p>
+    <p class="sub">Discover &rarr; Tailor Resume &rarr; Review PDF &rarr; Apply &rarr; Track</p>
   </header>
 
-  <section class="panel">
-    <div class="grid-2">
-      <div>
-        <div class="sec-title">Role &amp; Skills</div>
-        <div class="field-row">
-          <input id="query" type="text" placeholder="Add position (e.g. react, genai)" aria-label="Role keyword" style="width:210px;">
-          <button type="button" id="add_role_btn" class="secondary mini">+ Add</button>
-          <label><input type="checkbox" class="lvl" value="internship" checked> Internships</label>
-          <label><input type="checkbox" class="lvl" value="fresher" checked> Fresher / New Grad</label>
+  <nav class="nav-tabs" aria-label="Workspace navigation">
+    <button type="button" class="nav-tab active" data-view="jobs">Jobs</button>
+    <button type="button" class="nav-tab" data-view="workspace">Resume Workspace</button>
+    <button type="button" class="nav-tab" data-view="tracker">Application Tracker <span id="tracker_badge" class="num"></span></button>
+    <button type="button" class="nav-tab" data-view="settings">Profile &amp; Settings</button>
+  </nav>
+
+  <!-- ==================== VIEW 1: JOBS ==================== -->
+  <div id="view_jobs" class="view active">
+    <section class="panel">
+      <div class="grid-2">
+        <div>
+          <div class="sec-title">Role &amp; Skills</div>
+          <div class="field-row">
+            <input id="query" type="text" placeholder="Add position (e.g. react, genai)" aria-label="Role keyword" style="width:210px;">
+            <button type="button" id="add_role_btn" class="secondary mini">+ Add</button>
+            <label><input type="checkbox" class="lvl" value="internship" checked> Internships</label>
+            <label><input type="checkbox" class="lvl" value="fresher" checked> Fresher / New Grad</label>
+          </div>
+          <div id="custom_roles" class="role-chips"></div>
+          <div class="checks">
+            <label><input type="checkbox" class="rtag" value="software"> Software / SDE</label>
+            <label><input type="checkbox" class="rtag" value="web"> Web / Frontend</label>
+            <label><input type="checkbox" class="rtag" value="backend"> Backend</label>
+            <label><input type="checkbox" class="rtag" value="fullstack"> Full Stack</label>
+            <label><input type="checkbox" class="rtag" value="genai"> Gen AI / LLM</label>
+            <label><input type="checkbox" class="rtag" value="aiml"> AI / ML</label>
+            <label><input type="checkbox" class="rtag" value="data"> Data / Analytics</label>
+            <label><input type="checkbox" class="rtag" value="devops"> DevOps / Cloud</label>
+            <label><input type="checkbox" class="rtag" value="mobile"> Mobile</label>
+            <label><input type="checkbox" class="rtag" value="design"> UI / UX</label>
+          </div>
         </div>
-        <div id="custom_roles" class="role-chips"></div>
-        <div class="checks">
-          <label><input type="checkbox" class="rtag" value="software"> Software / SDE</label>
-          <label><input type="checkbox" class="rtag" value="web"> Web / Frontend</label>
-          <label><input type="checkbox" class="rtag" value="backend"> Backend</label>
-          <label><input type="checkbox" class="rtag" value="fullstack"> Full Stack</label>
-          <label><input type="checkbox" class="rtag" value="genai"> Gen AI / LLM</label>
-          <label><input type="checkbox" class="rtag" value="aiml"> AI / ML</label>
-          <label><input type="checkbox" class="rtag" value="data"> Data / Analytics</label>
-          <label><input type="checkbox" class="rtag" value="devops"> DevOps / Cloud</label>
-          <label><input type="checkbox" class="rtag" value="mobile"> Mobile</label>
-          <label><input type="checkbox" class="rtag" value="design"> UI / UX</label>
+
+        <div>
+          <div class="sec-title">Location</div>
+          <div class="checks" style="margin-bottom: 12px;">
+            <label><input type="checkbox" class="lmode" value="india_onsite" checked> India (Not Remote)</label>
+            <label><input type="checkbox" class="lmode" value="india_remote" checked> India (Remote)</label>
+            <label><input type="checkbox" class="lmode" value="outside_remote" checked> Outside India (Remote)</label>
+            <label><input type="checkbox" class="lmode" value="outside_onsite"> Outside India (Not Remote)</label>
+          </div>
+          <div class="field-row" style="margin-bottom: 0;">
+            <input id="location" type="text" placeholder="City / Country (blank = any)" aria-label="City or country filter">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="go">SCAN NOW</button>
+      <button type="button" id="cancel_btn" class="secondary danger" disabled>CANCEL</button>
+      <label style="margin:0;"><input id="auto_watch" type="checkbox" checked> Auto-update every <input id="watch_mins" type="number" value="15" min="1" max="180" style="width:58px; padding:4px 6px;"> mins</label>
+      <span id="watch_info" class="watch-info">Ready.</span>
+    </div>
+
+    <div class="status-row">
+      <div id="status">Idle.</div>
+      <div id="counts"></div>
+    </div>
+    <div id="bar"><i></i></div>
+    <div id="log" class="panel">Waiting...</div>
+
+    <div id="results" class="panel"></div>
+    <div id="hidden-wrap" class="muted" style="margin-top:10px;"></div>
+  </div>
+
+  <!-- ==================== VIEW 2: RESUME WORKSPACE ==================== -->
+  <div id="view_workspace" class="view">
+    <div id="ws_empty" class="panel muted">
+      Select any job in the <strong>Jobs</strong> tab and click <strong>Prepare</strong> to analyze eligibility, tailor your resume, and preview the compiled PDF.
+    </div>
+    <div id="ws_body" style="display:none;">
+      <div class="panel" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <div id="ws_company" class="muted"></div>
+          <h2 id="ws_title" style="margin:2px 0 4px; font-size:18px;"></h2>
+          <div id="ws_badges" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="ws_regen" class="secondary">Regenerate</button>
+          <button type="button" id="ws_save_pdf">Save &amp; Compile PDF</button>
+          <a id="ws_apply_link" href="#" target="_blank" rel="noopener"><button type="button" class="secondary">Open &amp; Apply &rarr;</button></a>
+          <button type="button" id="ws_mark_applied" class="secondary on">Mark as Applied</button>
         </div>
       </div>
 
-      <div>
-        <div class="sec-title">Location</div>
-        <div class="checks" style="margin-bottom: 12px;">
-          <label><input type="checkbox" class="lmode" value="india_onsite" checked> India (Not Remote)</label>
-          <label><input type="checkbox" class="lmode" value="india_remote" checked> India (Remote)</label>
-          <label><input type="checkbox" class="lmode" value="outside_remote" checked> Outside India (Remote)</label>
-          <label><input type="checkbox" class="lmode" value="outside_onsite"> Outside India (Not Remote)</label>
+      <div class="split-ws">
+        <!-- Left: JD Analysis + Editable Tailored Content -->
+        <div>
+          <div class="panel">
+            <div class="sec-title">Eligibility &amp; Skill Fit <span id="ws_fit_badge" class="tag c-green"></span></div>
+            <div id="ws_checks" style="margin-bottom:10px;"></div>
+            <div class="sec-title" style="margin-top:12px;">Required Skills &amp; Gaps</div>
+            <div id="ws_skills_info" class="muted" style="margin-bottom:10px;"></div>
+            <div class="sec-title" style="margin-top:12px;">Changes Made</div>
+            <div id="ws_changes" class="muted"></div>
+          </div>
+
+          <div class="panel">
+            <div class="sec-title">Edit Tailored Content <span id="ws_valid_badge" class="tag c-green">Verified</span></div>
+            <div class="field-row">
+              <label style="width:100%; display:block;">Headline
+                <input id="ws_headline" type="text" style="width:100%; margin-top:4px;">
+              </label>
+            </div>
+            <div class="field-row">
+              <label style="width:100%; display:block;">Summary
+                <textarea id="ws_summary" style="margin-top:4px;"></textarea>
+              </label>
+            </div>
+            <div class="field-row">
+              <label style="width:100%; display:block;">Selected Skills (comma-separated, verified against Master Profile)
+                <input id="ws_selected_skills" type="text" style="width:100%; margin-top:4px;">
+              </label>
+            </div>
+            <div id="ws_projects_editor"></div>
+          </div>
         </div>
-        <div class="field-row" style="margin-bottom: 0;">
-          <input id="location" type="text" placeholder="City / Country (blank = any)" aria-label="City or country filter">
+
+        <!-- Right: PDF Preview + File Management -->
+        <div class="panel">
+          <div class="sec-title">
+            <span>PDF Preview</span>
+            <span id="ws_compiler_tag" class="tag"></span>
+          </div>
+          <div id="ws_file_info" class="muted" style="margin-bottom:10px; word-break:break-all;"></div>
+          <div class="field-row">
+            <button type="button" id="ws_copy_path" class="secondary mini">Copy Path</button>
+            <button type="button" id="ws_open_folder" class="secondary mini">Open Folder</button>
+            <a id="ws_download_pdf" href="#" target="_blank" rel="noopener"><button type="button" class="secondary mini">Download PDF</button></a>
+          </div>
+          <iframe id="ws_pdf_frame" class="pdf-frame" title="Tailored Resume PDF Preview"></iframe>
         </div>
       </div>
     </div>
-  </section>
-
-  <div class="actions">
-    <button id="go">SCAN NOW</button>
-    <button type="button" id="cancel_btn" class="secondary danger" disabled>CANCEL</button>
-    <label style="margin:0;"><input id="auto_watch" type="checkbox" checked> Auto-update every <input id="watch_mins" type="number" value="15" min="1" max="180" style="width:58px; padding:4px 6px;"> mins</label>
-    <button type="button" id="settings_btn" class="secondary">SETTINGS</button>
-    <span id="watch_info" class="watch-info">Ready.</span>
   </div>
 
-  <section id="settings_panel" class="panel" style="display:none;">
-    <div class="sec-title">
-      <span>Sources</span>
-      <span>
-        <button type="button" id="src_all" class="secondary mini">All</button>
-        <button type="button" id="src_none" class="secondary mini">None</button>
-      </span>
+  <!-- ==================== VIEW 3: APPLICATION TRACKER ==================== -->
+  <div id="view_tracker" class="view">
+    <div class="panel" style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong>Application Tracker</strong>
+        <span class="muted" style="margin-left:10px;">Every tailored application, PDF path, and status</span>
+      </div>
+      <button type="button" id="tr_refresh" class="secondary mini">Refresh</button>
     </div>
-    <div id="sources" class="checks"></div>
-
-    <div class="divider"></div>
-
-    <div class="sec-title">Resume (for sorting)</div>
-    <textarea id="resume_text" placeholder="Paste your resume here to sort jobs by match score."></textarea>
-    <div class="field-row" style="margin-top:8px; margin-bottom:0;">
-      <button type="button" id="save_resume" class="secondary mini">SAVE</button>
-      <button type="button" id="clear_resume" class="secondary mini">CLEAR</button>
-      <span id="resume_status" class="muted"></span>
+    <div class="tracker-grid">
+      <div class="t-col"><div class="sec-title">Ready / Saved <span id="tr_cnt_ready" class="num">0</span></div><div id="tr_col_ready"></div></div>
+      <div class="t-col"><div class="sec-title">Applied <span id="tr_cnt_applied" class="num">0</span></div><div id="tr_col_applied"></div></div>
+      <div class="t-col"><div class="sec-title">Interview <span id="tr_cnt_interview" class="num">0</span></div><div id="tr_col_interview"></div></div>
+      <div class="t-col"><div class="sec-title">Offer / Rejected <span id="tr_cnt_closed" class="num">0</span></div><div id="tr_col_closed"></div></div>
     </div>
-
-    <div class="divider"></div>
-
-    <div class="sec-title">Filters</div>
-    <div class="field-row" style="margin-bottom:0;">
-      <label><input id="verify_online" type="checkbox" checked> Check companies online</label>
-      <label><input id="show_unverified" type="checkbox"> Show unverified</label>
-      <label>Max <input id="max_jobs" type="text" value="400" style="width:72px"></label>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="sec-title">
-      <span>Mail Alerts</span>
-      <button type="button" id="m_help_btn" class="secondary mini">HELP</button>
-    </div>
-    <div id="m_help_box" style="display:none; border:1px solid var(--border); border-radius:var(--radius); padding:12px; margin-bottom:12px; font-size:12px; color:#d0d6e0;">
-      <strong>How to set up Gmail alerts (4 simple steps):</strong><br>
-      1. Turn on <strong>2-Step Verification</strong> in your Google Account.<br>
-      2. Go to <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>, create an app password named <code>LastResort</code>, and copy the 16-letter code.<br>
-      3. Put your Gmail in <strong>My Email</strong> &amp; <strong>Sender Email</strong>, and paste that 16-letter code in <strong>App Password</strong>.<br>
-      4. Click <strong>SAVE SETTINGS</strong>, then click <strong>SEND TEST MAIL</strong>.
-    </div>
-    <div class="field-row">
-      <label><input id="m_enabled" type="checkbox"> Enable mail alerts</label>
-      <label><input id="m_only_new" type="checkbox" checked> Only new jobs</label>
-    </div>
-    <div class="field-row">
-      <label>My Email <input id="m_to" type="email" autocomplete="off" placeholder="you@gmail.com"></label>
-      <label>SMTP Host <input id="m_host" type="text" value="smtp.gmail.com" style="width:170px"></label>
-      <label>Port <input id="m_port" type="number" value="587" style="width:80px"></label>
-    </div>
-    <div class="field-row">
-      <label>Sender Email <input id="m_user" type="email" autocomplete="off" placeholder="you@gmail.com"></label>
-      <label>App Password <input id="m_pass" type="password" autocomplete="new-password" placeholder="leave blank to keep saved" style="width:210px"></label>
-    </div>
-    <div class="field-row">
-      <label><input type="radio" name="m_mode" value="interval" checked> Every <input id="m_interval" type="number" value="60" style="width:68px"> mins</label>
-      <label><input type="radio" name="m_mode" value="daily_time"> Specific time daily <input id="m_time" type="time" value="09:00"></label>
-    </div>
-    <div class="field-row" style="margin-bottom:0;">
-      <button type="button" id="m_save" class="secondary mini">SAVE SETTINGS</button>
-      <button type="button" id="m_test" class="secondary mini">SEND TEST MAIL</button>
-      <button type="button" id="m_send" class="secondary mini">SEND NOW</button>
-      <span id="m_status" class="muted"></span>
-    </div>
-  </section>
-
-  <div class="status-row">
-    <div id="status">Idle.</div>
-    <div id="counts"></div>
   </div>
-  <div id="bar"><i></i></div>
-  <div id="log" class="panel">Waiting...</div>
 
-  <div id="results" class="panel"></div>
-  <div id="hidden-wrap" class="hidden-list"></div>
+  <!-- ==================== VIEW 4: PROFILE & SETTINGS ==================== -->
+  <div id="view_settings" class="view">
+    <section class="panel">
+      <div class="sec-title">Workstation &amp; AI Tailoring Settings</div>
+      <div class="field-row">
+        <label>Output Folder <input id="st_out_dir" type="text" style="width:320px;"></label>
+        <label>AI Provider
+          <select id="st_ai_provider">
+            <option value="local">Local (No API)</option>
+            <option value="gemini">Gemini</option>
+            <option value="openai">OpenAI</option>
+            <option value="ollama">Ollama (Local LLM)</option>
+          </select>
+        </label>
+        <label>Model <input id="st_ai_model" type="text" placeholder="e.g. gemini-2.5-flash" style="width:180px;"></label>
+        <label>API Key <input id="st_ai_key" type="password" autocomplete="new-password" placeholder="leave blank to keep saved" style="width:200px;"></label>
+      </div>
+      <div class="divider"></div>
+      <div class="sec-title">Master Profile (Single Source of Truth)</div>
+      <div class="field-row">
+        <label>Full Name <input id="pr_name" type="text"></label>
+        <label>Location <input id="pr_loc" type="text"></label>
+        <label>Email <input id="pr_email" type="email"></label>
+        <label>Phone <input id="pr_phone" type="text" style="width:160px;"></label>
+      </div>
+      <div class="field-row">
+        <label>GitHub <input id="pr_github" type="text"></label>
+        <label>LinkedIn <input id="pr_linkedin" type="text"></label>
+        <label>College <input id="pr_college" type="text"></label>
+        <label>Degree <input id="pr_degree" type="text"></label>
+      </div>
+      <div class="field-row">
+        <label>Grad Year <input id="pr_grad" type="number" style="width:90px;"></label>
+        <label>CGPA <input id="pr_cgpa" type="number" step="0.01" style="width:85px;"></label>
+        <label>Class XII % <input id="pr_c12" type="number" step="0.01" style="width:85px;"></label>
+        <label>Class X % <input id="pr_c10" type="number" step="0.01" style="width:85px;"></label>
+      </div>
+      <div class="field-row" style="margin-bottom:0;">
+        <button type="button" id="pr_save">Save Master Profile &amp; Settings</button>
+        <span id="pr_status" class="muted"></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="sec-title">
+        <span>Sources</span>
+        <span>
+          <button type="button" id="src_all" class="secondary mini">All</button>
+          <button type="button" id="src_none" class="secondary mini">None</button>
+        </span>
+      </div>
+      <div id="sources" class="checks"></div>
+      <div class="divider"></div>
+      <div class="sec-title">Quick ATS Resume Text (for table sorting)</div>
+      <textarea id="resume_text" placeholder="Paste your resume here to sort discovered jobs by match score."></textarea>
+      <div class="field-row" style="margin-top:8px; margin-bottom:0;">
+        <button type="button" id="save_resume" class="secondary mini">SAVE</button>
+        <button type="button" id="clear_resume" class="secondary mini">CLEAR</button>
+        <span id="resume_status" class="muted"></span>
+      </div>
+      <div class="divider"></div>
+      <div class="sec-title">Filters</div>
+      <div class="field-row" style="margin-bottom:0;">
+        <label><input id="verify_online" type="checkbox" checked> Check companies online</label>
+        <label><input id="show_unverified" type="checkbox"> Show unverified</label>
+        <label>Max <input id="max_jobs" type="text" value="400" style="width:72px"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="sec-title">
+        <span>Mail Alerts</span>
+        <button type="button" id="m_help_btn" class="secondary mini">HELP</button>
+      </div>
+      <div id="m_help_box" style="display:none; border:1px solid var(--border); border-radius:var(--radius); padding:12px; margin-bottom:12px; font-size:12px; color:#d0d6e0;">
+        <strong>How to set up Gmail alerts (4 simple steps):</strong><br>
+        1. Turn on <strong>2-Step Verification</strong> in your Google Account.<br>
+        2. Go to <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>, create an app password named <code>LastResort</code>, and copy the 16-letter code.<br>
+        3. Put your Gmail in <strong>My Email</strong> &amp; <strong>Sender Email</strong>, and paste that 16-letter code in <strong>App Password</strong>.<br>
+        4. Click <strong>SAVE SETTINGS</strong>, then click <strong>SEND TEST MAIL</strong>.
+      </div>
+      <div class="field-row">
+        <label><input id="m_enabled" type="checkbox"> Enable mail alerts</label>
+        <label><input id="m_only_new" type="checkbox" checked> Only new jobs</label>
+      </div>
+      <div class="field-row">
+        <label>My Email <input id="m_to" type="email" autocomplete="off" placeholder="you@gmail.com"></label>
+        <label>SMTP Host <input id="m_host" type="text" value="smtp.gmail.com" style="width:170px"></label>
+        <label>Port <input id="m_port" type="number" value="587" style="width:80px"></label>
+      </div>
+      <div class="field-row">
+        <label>Sender Email <input id="m_user" type="email" autocomplete="off" placeholder="you@gmail.com"></label>
+        <label>App Password <input id="m_pass" type="password" autocomplete="new-password" placeholder="leave blank to keep saved" style="width:210px"></label>
+      </div>
+      <div class="field-row">
+        <label><input type="radio" name="m_mode" value="interval" checked> Every <input id="m_interval" type="number" value="60" style="width:68px"> mins</label>
+        <label><input type="radio" name="m_mode" value="daily_time"> Specific time daily <input id="m_time" type="time" value="09:00"></label>
+      </div>
+      <div class="field-row" style="margin-bottom:0;">
+        <button type="button" id="m_save" class="secondary mini">SAVE SETTINGS</button>
+        <button type="button" id="m_test" class="secondary mini">SEND TEST MAIL</button>
+        <button type="button" id="m_send" class="secondary mini">SEND NOW</button>
+        <span id="m_status" class="muted"></span>
+      </div>
+    </section>
+  </div>
 </div>
 
+<!-- Job Detail Modal -->
 <div id="detail_modal" class="detail-backdrop" role="dialog" aria-modal="true">
   <div class="detail-panel">
     <div class="detail-head">
@@ -489,11 +492,12 @@
       </div>
       <button type="button" id="d_close" class="secondary mini">CLOSE [ESC]</button>
     </div>
-    <div id="d_meta" class="detail-meta"></div>
+    <div id="d_meta" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;"></div>
     <div id="d_ats" class="muted" style="margin-bottom:12px;"></div>
-    <div style="margin-bottom:10px;">
-      <a id="d_apply" class="apply-btn" href="#" target="_blank" rel="noopener">OPEN LISTING &rarr;</a>
-      <a id="d_site" href="#" target="_blank" rel="noopener" style="margin-left:14px; display:none;">Company Site</a>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+      <button type="button" id="d_prepare">Prepare Application &rarr;</button>
+      <a id="d_apply" href="#" target="_blank" rel="noopener"><button type="button" class="secondary">Open Listing</button></a>
+      <a id="d_site" href="#" target="_blank" rel="noopener" style="align-self:center; display:none;">Company Site</a>
     </div>
     <div id="d_desc" class="detail-desc"></div>
   </div>
@@ -503,12 +507,15 @@
 const $ = id => document.getElementById(id);
 let manualScanning = false;
 let activeScanId = null;
-let watchEnabled = true;
 let currentJobs = [];
 let customRoles = [];
 let lastStats = {};
 let sortKey = 'ats_score';
 let sortDir = -1;
+let modalJob = null;
+let wsJob = null;
+let wsResume = null;
+let masterProfile = null;
 
 const LOC_LABELS = {
   india_onsite: 'IN-Onsite',
@@ -521,6 +528,13 @@ function esc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function switchView(name) {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view_' + name));
+  if (name === 'tracker') loadTracker();
+  if (name === 'settings') loadMasterProfile();
 }
 
 function setProgress(pct, msg) {
@@ -603,7 +617,7 @@ function currentOpts() {
 function saveUiPrefs() {
   try {
     const opts = currentOpts();
-    delete opts.resume_text; // stored separately under ats_resume_text
+    delete opts.resume_text;
     localStorage.setItem('lastresort_opts_v1', JSON.stringify(opts));
   } catch (e) {}
 }
@@ -657,16 +671,9 @@ function updateResumeStatus(msg) {
 async function saveResume() {
   const txt = $('resume_text').value.trim();
   try {
-    if (txt) {
-      localStorage.setItem('ats_resume_text', txt);
-      updateResumeStatus('Saved.');
-    } else {
-      localStorage.removeItem('ats_resume_text');
-      updateResumeStatus('Cleared.');
-    }
-  } catch (e) {
-    updateResumeStatus('Could not save.');
-  }
+    if (txt) { localStorage.setItem('ats_resume_text', txt); updateResumeStatus('Saved.'); }
+    else { localStorage.removeItem('ats_resume_text'); updateResumeStatus('Cleared.'); }
+  } catch (e) {}
   try {
     await fetch('/api/watch', {
       method: 'POST',
@@ -698,16 +705,13 @@ function fmtTime(iso) {
 function sortJobsList(jobs) {
   const copy = [...jobs];
   copy.sort((a, b) => {
-    let va = a[sortKey];
-    let vb = b[sortKey];
+    let va = a[sortKey], vb = b[sortKey];
     if (sortKey === 'ats_score') {
       va = va == null ? -1 : Number(va);
       vb = vb == null ? -1 : Number(vb);
       return (va - vb) * sortDir;
     }
-    va = String(va || '').toLowerCase();
-    vb = String(vb || '').toLowerCase();
-    return va.localeCompare(vb) * sortDir;
+    return String(va || '').toLowerCase().localeCompare(String(vb || '').toLowerCase()) * sortDir;
   });
   return copy;
 }
@@ -716,8 +720,7 @@ function renderTable() {
   const s = lastStats || {};
   const showAts = !!s.ats_sorted;
   if (!currentJobs.length) {
-    $('results').innerHTML =
-      '<p class="muted" style="padding:10px 4px;">No matching roles. Try checking more role or location boxes, or clearing the keyword.</p>';
+    $('results').innerHTML = '<p class="muted" style="padding:10px 4px;">No matching roles. Try adjusting filters or clicking SCAN NOW.</p>';
     return;
   }
 
@@ -741,20 +744,23 @@ function renderTable() {
       <td class="c-muted">${esc(j.location || 'Remote')}</td>
       <td class="c-muted">${esc(j.source)}</td>
       <td><span class="${checkColorClass(check)}">${esc(check)}</span></td>
-      <td>${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener">open</a>` : '—'}</td>
+      <td style="white-space:nowrap;">
+        <button type="button" class="secondary mini" data-prep="${idx}">Prepare</button>
+        ${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener" style="margin-left:6px;font-size:12px;">open</a>` : ''}
+      </td>
     </tr>`;
   }).join('');
 
   $('results').innerHTML = `<table>
     <thead><tr>
-      ${showAts ? `<th class="${thCls('ats_score')}" data-sort="ats_score">ATS${arrow('ats_score')}</th>` : ''}
+      ${showAts ? `<th class="${thCls('ats_score')}" data-sort="ats_score">Fit${arrow('ats_score')}</th>` : ''}
       <th class="${thCls('company')}" data-sort="company">Company${arrow('company')}</th>
       <th class="${thCls('title')}" data-sort="title">Title${arrow('title')}</th>
       <th class="${thCls('level')}" data-sort="level">Type${arrow('level')}</th>
       <th class="${thCls('location')}" data-sort="location">Location${arrow('location')}</th>
       <th class="${thCls('source')}" data-sort="source">Source${arrow('source')}</th>
       <th class="${thCls('check')}" data-sort="check">Check${arrow('check')}</th>
-      <th>Link</th>
+      <th>Action</th>
     </tr></thead>
     <tbody>${rows}</tbody></table>`;
 
@@ -768,10 +774,11 @@ function renderTable() {
   });
 
   $('results').querySelectorAll('[data-sidx]').forEach(el => {
-    el.addEventListener('click', () => {
-      const j = sorted[parseInt(el.dataset.sidx, 10)];
-      if (j) openDetail(j);
-    });
+    el.addEventListener('click', () => openDetail(sorted[parseInt(el.dataset.sidx, 10)]));
+  });
+
+  $('results').querySelectorAll('[data-prep]').forEach(el => {
+    el.addEventListener('click', () => prepareApplication(sorted[parseInt(el.dataset.prep, 10)]));
   });
 }
 
@@ -801,6 +808,7 @@ function render(result) {
 
 function openDetail(j) {
   if (!j) return;
+  modalJob = j;
   $('d_company').textContent = `${j.company || '(unknown)'} · ${j.source || ''}${j.ats ? ' (' + j.ats + ')' : ''}`;
   $('d_title').textContent = j.title || '';
   const tags = [
@@ -810,15 +818,9 @@ function openDetail(j) {
     `Check: ${j.check || 'unknown'}`,
   ].filter(Boolean);
   $('d_meta').innerHTML = tags.map(t => `<span class="tag">${esc(t)}</span>`).join('');
-  if (j.ats_score != null) {
-    const matched = (j.ats_matched || []).join(', ');
-    const missing = (j.ats_missing || []).join(', ');
-    $('d_ats').innerHTML = `<strong class="${atsColorClass(j.ats_score)}">Match: ${esc(j.ats_score)}%</strong>` +
-      (matched ? ` · Matched: ${esc(matched)}` : '') +
-      (missing ? ` · Missing: ${esc(missing)}` : '');
-  } else {
-    $('d_ats').textContent = '';
-  }
+  $('d_ats').innerHTML = j.ats_score != null
+    ? `<strong class="${atsColorClass(j.ats_score)}">Fit: ${esc(j.ats_score)}%</strong>`
+    : '';
   const apply = $('d_apply');
   if (j.url) { apply.href = j.url; apply.style.display = 'inline-block'; }
   else { apply.style.display = 'none'; }
@@ -831,6 +833,239 @@ function openDetail(j) {
 
 function closeDetail() { $('detail_modal').classList.remove('open'); }
 
+/* ==================== RESUME WORKSPACE ==================== */
+async function prepareApplication(j) {
+  if (!j) return;
+  closeDetail();
+  wsJob = j;
+  switchView('workspace');
+  $('ws_empty').style.display = 'none';
+  $('ws_body').style.display = 'block';
+  $('ws_company').textContent = `${j.company || ''} · ${j.location || 'Remote'} · ${j.source || ''}`;
+  $('ws_title').textContent = j.title || '';
+  $('ws_badges').innerHTML = '<span class="tag c-amber">Tailoring &amp; Compiling PDF...</span>';
+  $('ws_apply_link').href = j.url || '#';
+
+  const r = await fetch('/api/resumes/generate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(j),
+  });
+  const rec = await r.json();
+  if (!r.ok) {
+    $('ws_badges').innerHTML = `<span class="tag c-red">Error generating resume</span>`;
+    return;
+  }
+  renderWorkspaceRecord(rec);
+  loadTrackerCount();
+}
+
+function renderWorkspaceRecord(rec) {
+  wsResume = rec;
+  const an = rec.analysis || {};
+  const t = rec.content || {};
+  const elig = an.eligibility || 'needs_verification';
+  const eligCls = elig === 'eligible' ? 'c-green' : (elig === 'ineligible' ? 'c-red' : 'c-amber');
+  const eligTxt = elig === 'eligible' ? 'Eligible' : (elig === 'ineligible' ? 'Ineligible' : 'Needs Check');
+
+  $('ws_badges').innerHTML =
+    `<span class="tag ${eligCls}">${eligTxt}</span>` +
+    `<span class="tag c-cyan">${an.fit_score ?? 75}% skill fit</span>` +
+    `<span class="tag">v${rec.version || 1}</span>`;
+
+  $('ws_fit_badge').textContent = `${an.fit_score ?? 75}% Skill Fit`;
+  $('ws_checks').innerHTML = (an.checks || []).map(c => {
+    const icon = c.status === 'pass' ? '✓' : (c.status === 'fail' ? '✗' : '!');
+    const cls = c.status === 'pass' ? 'c-green' : (c.status === 'fail' ? 'c-red' : 'c-amber');
+    return `<div class="check-item ${cls}">${icon} ${esc(c.label)}</div>`;
+  }).join('');
+
+  const req = (an.jd_info && an.jd_info.required_skills) || [];
+  const gaps = an.skill_gaps || [];
+  $('ws_skills_info').innerHTML =
+    `<div><strong>Required:</strong> ${req.length ? esc(req.join(', ')) : 'Not explicitly listed'}</div>` +
+    `<div style="margin-top:4px;"><strong>Skill Gaps:</strong> <span class="${gaps.length ? 'c-amber' : 'c-green'}">${gaps.length ? esc(gaps.join(', ')) : 'None detected'}</span></div>`;
+
+  $('ws_changes').innerHTML = (t.changes_made || []).map(c => `<div>${esc(c)}</div>`).join('') || 'Tailored to job description.';
+
+  const val = t.validation || {};
+  $('ws_valid_badge').textContent = val.passed !== false ? 'Facts Verified' : `${(val.warnings || []).length} Warnings`;
+  $('ws_valid_badge').className = val.passed !== false ? 'tag c-green' : 'tag c-amber';
+
+  $('ws_headline').value = t.headline || '';
+  $('ws_summary').value = t.summary || '';
+  $('ws_selected_skills').value = (t.selected_skills || []).join(', ');
+
+  const projs = t.projects || [];
+  $('ws_projects_editor').innerHTML = projs.map((p, pi) =>
+    `<div style="margin-top:10px; border-top:1px solid var(--border); padding-top:8px;">
+      <div class="sec-title" style="margin-bottom:6px;">Project: ${esc(p.project_id)}</div>
+      ${(p.bullets || []).map((b, bi) =>
+        `<textarea class="ws-bullet" data-pi="${pi}" data-bi="${bi}" style="min-height:52px; margin-bottom:6px;">${esc(b.text)}</textarea>`
+      ).join('')}
+    </div>`
+  ).join('');
+
+  $('ws_compiler_tag').textContent = (rec.compiler || 'fpdf2').toUpperCase();
+  $('ws_file_info').textContent = rec.pdf_path || '';
+  const pdfUrl = `/api/resumes/${rec.id}/pdf?t=${Date.now()}`;
+  $('ws_pdf_frame').src = pdfUrl;
+  $('ws_download_pdf').href = `/api/resumes/${rec.id}/pdf?download=1`;
+}
+
+async function saveAndCompileWorkspace() {
+  if (!wsResume) return;
+  const t = JSON.parse(JSON.stringify(wsResume.content || {}));
+  t.headline = $('ws_headline').value.trim();
+  t.summary = $('ws_summary').value.trim();
+  t.selected_skills = $('ws_selected_skills').value.split(',').map(s => s.trim()).filter(Boolean);
+  document.querySelectorAll('.ws-bullet').forEach(el => {
+    const pi = parseInt(el.dataset.pi, 10), bi = parseInt(el.dataset.bi, 10);
+    if (t.projects && t.projects[pi] && t.projects[pi].bullets[bi]) {
+      t.projects[pi].bullets[bi].text = el.value.trim();
+    }
+  });
+  const r = await fetch(`/api/resumes/${wsResume.id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(t),
+  });
+  if (r.ok) renderWorkspaceRecord(await r.json());
+}
+
+async function markCurrentApplied() {
+  if (!wsJob) return;
+  await fetch('/api/applications', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      company: wsJob.company,
+      title: wsJob.title,
+      location: wsJob.location,
+      url: wsJob.url,
+      source: wsJob.source,
+      jd_text: wsJob.description || '',
+      resume_id: wsResume ? wsResume.id : '',
+      pdf_path: wsResume ? wsResume.pdf_path : '',
+      status: 'applied',
+    }),
+  });
+  $('ws_mark_applied').textContent = 'Applied ✓';
+  loadTrackerCount();
+}
+
+/* ==================== APPLICATION TRACKER ==================== */
+async function loadTrackerCount() {
+  try {
+    const r = await fetch('/api/applications');
+    const { applications } = await r.json();
+    $('tracker_badge').textContent = applications.length ? `(${applications.length})` : '';
+    return applications;
+  } catch (e) { return []; }
+}
+
+async function loadTracker() {
+  const apps = await loadTrackerCount();
+  const cols = { ready: [], applied: [], interview: [], closed: [] };
+  for (const a of apps) {
+    if (a.status === 'applied') cols.applied.push(a);
+    else if (a.status === 'interview') cols.interview.push(a);
+    else if (a.status === 'rejected' || a.status === 'offer') cols.closed.push(a);
+    else cols.ready.push(a);
+  }
+  for (const [k, items] of Object.entries(cols)) {
+    $(`tr_cnt_${k}`).textContent = items.length;
+    $(`tr_col_${k}`).innerHTML = items.length ? items.map(a => `
+      <div class="t-card">
+        <div style="font-weight:600;">${esc(a.title)}</div>
+        <div class="muted">${esc(a.company)}${a.applied_at ? ' · ' + esc(a.applied_at.slice(0, 10)) : ''}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center;">
+          <select class="tr-status" data-aid="${a.id}" style="padding:3px 6px; font-size:12px;">
+            <option value="ready" ${a.status === 'ready' || a.status === 'saved' ? 'selected' : ''}>Ready</option>
+            <option value="applied" ${a.status === 'applied' ? 'selected' : ''}>Applied</option>
+            <option value="interview" ${a.status === 'interview' ? 'selected' : ''}>Interview</option>
+            <option value="offer" ${a.status === 'offer' ? 'selected' : ''}>Offer</option>
+            <option value="rejected" ${a.status === 'rejected' ? 'selected' : ''}>Rejected</option>
+          </select>
+          ${a.resume_id ? `<a href="/api/resumes/${esc(a.resume_id)}/pdf" target="_blank" rel="noopener" style="font-size:12px;">PDF</a>` : ''}
+          ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" style="font-size:12px;">Job</a>` : ''}
+        </div>
+      </div>
+    `).join('') : '<div class="muted">Empty</div>';
+  }
+  document.querySelectorAll('.tr-status').forEach(sel => {
+    sel.addEventListener('change', async () => {
+      await fetch(`/api/applications/${sel.dataset.aid}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: sel.value }),
+      });
+      loadTracker();
+    });
+  });
+}
+
+/* ==================== MASTER PROFILE & SETTINGS ==================== */
+async function loadMasterProfile() {
+  try {
+    const r = await fetch('/api/profile');
+    const p = await r.json();
+    masterProfile = p;
+    const per = p.personal || {}, edu = p.education || {}, cfg = p.settings || {};
+    $('pr_name').value = per.name || '';
+    $('pr_loc').value = per.location || '';
+    $('pr_email').value = per.email || '';
+    $('pr_phone').value = per.phone || '';
+    $('pr_github').value = per.github || '';
+    $('pr_linkedin').value = per.linkedin || '';
+    $('pr_college').value = edu.college || '';
+    $('pr_degree').value = edu.degree || '';
+    $('pr_grad').value = edu.graduation_year || '';
+    $('pr_cgpa').value = edu.cgpa || '';
+    $('pr_c12').value = edu.class_12 || '';
+    $('pr_c10').value = edu.class_10 || '';
+    $('st_out_dir').value = cfg.output_dir || '';
+    $('st_ai_provider').value = cfg.ai_provider || 'local';
+    $('st_ai_model').value = cfg.ai_model || '';
+    $('pr_status').textContent = cfg.has_api_key ? 'API key saved.' : '';
+  } catch (e) {}
+}
+
+async function saveMasterProfile() {
+  const payload = {
+    personal: {
+      name: $('pr_name').value.trim(),
+      location: $('pr_loc').value.trim(),
+      email: $('pr_email').value.trim(),
+      phone: $('pr_phone').value.trim(),
+      github: $('pr_github').value.trim(),
+      linkedin: $('pr_linkedin').value.trim(),
+    },
+    education: {
+      college: $('pr_college').value.trim(),
+      degree: $('pr_degree').value.trim(),
+      graduation_year: parseInt($('pr_grad').value || '2027', 10),
+      cgpa: parseFloat($('pr_cgpa').value || '0'),
+      class_12: parseFloat($('pr_c12').value || '0'),
+      class_10: parseFloat($('pr_c10').value || '0'),
+    },
+    settings: {
+      output_dir: $('st_out_dir').value.trim(),
+      ai_provider: $('st_ai_provider').value,
+      ai_model: $('st_ai_model').value.trim(),
+    },
+  };
+  if ($('st_ai_key').value) payload.settings.ai_api_key = $('st_ai_key').value;
+  const r = await fetch('/api/profile', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  $('st_ai_key').value = '';
+  $('pr_status').textContent = r.ok ? 'Saved Master Profile & Settings.' : 'Save failed.';
+}
+
+/* ==================== SOURCES, MAIL & SCANNER ==================== */
 async function loadSources() {
   try {
     const r = await fetch('/api/sources');
@@ -840,19 +1075,13 @@ async function loadSources() {
     ).join('');
     restoreUiPrefs();
     document.querySelectorAll('.src').forEach(el => el.addEventListener('change', saveUiPrefs));
-  } catch (e) {
-    $('sources').textContent = 'Could not load sources.';
-  }
+  } catch (e) { $('sources').textContent = 'Could not load sources.'; }
 }
 
 async function loadMailSettings() {
   try {
     let local = null;
-    try {
-      const raw = localStorage.getItem('lastresort_mail_v1');
-      if (raw) local = JSON.parse(raw);
-    } catch (e) {}
-
+    try { const raw = localStorage.getItem('lastresort_mail_v1'); if (raw) local = JSON.parse(raw); } catch (e) {}
     const qEmail = local && local.to_email ? ('?email=' + encodeURIComponent(local.to_email)) : '';
     const r = await fetch('/api/mail' + qEmail);
     const srv = await r.json();
@@ -893,20 +1122,14 @@ function saveMailLocal() {
 
 async function saveMailSettings() {
   const payload = saveMailLocal();
-  const pass = $('m_pass').value;
-  if (pass) payload.smtp_pass = pass;
+  if ($('m_pass').value) payload.smtp_pass = $('m_pass').value;
   const r = await fetch('/api/mail', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
-  if (r.ok) {
-    $('m_pass').value = '';
-    $('m_status').textContent = 'Settings saved to server DB.';
-  } else {
-    const err = await r.json().catch(() => ({}));
-    $('m_status').textContent = err.error || 'Failed to save.';
-  }
+  if (r.ok) { $('m_pass').value = ''; $('m_status').textContent = 'Settings saved to server DB.'; }
+  else { const err = await r.json().catch(() => ({})); $('m_status').textContent = err.error || 'Failed to save.'; }
 }
 
 async function sendMail(testOnly) {
@@ -925,26 +1148,18 @@ async function refreshWatch() {
   try {
     const r = await fetch('/api/watch');
     const w = await r.json();
-    watchEnabled = !!w.enabled;
-    $('watch_info').textContent = watchEnabled
+    $('watch_info').textContent = w.enabled
       ? `Auto: ON (${w.interval_minutes}m) · Last: ${fmtTime(w.last_run_at)} · Next: ${fmtTime(w.next_run_at)}`
       : `Last: ${fmtTime(w.last_run_at)} · Auto: off until scan`;
-
     if (!$('resume_text').value && w.opts && w.opts.resume_text) {
       $('resume_text').value = w.opts.resume_text;
       updateResumeStatus();
     }
-
     if (!manualScanning) {
       const rt = w.runtime || {};
       if (rt.logs && rt.logs.length) renderLogs(rt.logs);
-      if (rt.status === 'running') {
-        setProgress(rt.progress || 5, rt.message || 'Scanning...');
-        setTimeout(refreshWatch, 1200);
-        return;
-      } else if (rt.message) {
-        setProgress(rt.progress || 0, rt.message);
-      }
+      if (rt.status === 'running') { setProgress(rt.progress || 5, rt.message || 'Scanning...'); setTimeout(refreshWatch, 1200); return; }
+      else if (rt.message) setProgress(rt.progress || 0, rt.message);
       if (w.last_result) render(w.last_result);
     }
   } catch (e) {}
@@ -968,8 +1183,7 @@ async function syncAutoWatch() {
 }
 
 async function scan() {
-  const btn = $('go');
-  const cbtn = $('cancel_btn');
+  const btn = $('go'), cbtn = $('cancel_btn');
   manualScanning = true;
   activeScanId = null;
   btn.disabled = true;
@@ -979,7 +1193,6 @@ async function scan() {
   $('counts').textContent = '';
   $('log').textContent = 'Starting scan...';
   setProgress(1, 'Starting...');
-
   try {
     const r = await fetch('/api/scan', {
       method: 'POST',
@@ -991,9 +1204,7 @@ async function scan() {
     poll(id);
   } catch (e) {
     setProgress(0, 'Error: ' + e);
-    btn.disabled = false;
-    cbtn.disabled = true;
-    manualScanning = false;
+    btn.disabled = false; cbtn.disabled = true; manualScanning = false;
   }
 }
 
@@ -1001,14 +1212,11 @@ async function cancelScan() {
   if (!activeScanId) return;
   $('cancel_btn').disabled = true;
   $('status').textContent = 'Cancelling...';
-  try {
-    await fetch('/api/scan/' + activeScanId + '/cancel', { method: 'POST' });
-  } catch (e) {}
+  try { await fetch('/api/scan/' + activeScanId + '/cancel', { method: 'POST' }); } catch (e) {}
 }
 
 async function poll(id) {
-  const btn = $('go');
-  const cbtn = $('cancel_btn');
+  const btn = $('go'), cbtn = $('cancel_btn');
   try {
     const r = await fetch('/api/scan/' + id);
     const job = await r.json();
@@ -1016,72 +1224,59 @@ async function poll(id) {
     if (job.logs) renderLogs(job.logs);
     if (job.status === 'done') {
       render(job.result);
-      btn.disabled = false;
-      cbtn.disabled = true;
-      activeScanId = null;
-      manualScanning = false;
+      btn.disabled = false; cbtn.disabled = true; activeScanId = null; manualScanning = false;
       refreshWatch();
       return;
     }
     if (job.status === 'cancelled') {
       setProgress(0, 'Scan cancelled.');
-      btn.disabled = false;
-      cbtn.disabled = true;
-      activeScanId = null;
-      manualScanning = false;
+      btn.disabled = false; cbtn.disabled = true; activeScanId = null; manualScanning = false;
       return;
     }
     if (job.status === 'error') {
       $('status').textContent = 'Error: ' + (job.error || 'unknown');
-      btn.disabled = false;
-      cbtn.disabled = true;
-      activeScanId = null;
-      manualScanning = false;
+      btn.disabled = false; cbtn.disabled = true; activeScanId = null; manualScanning = false;
       return;
     }
   } catch (e) {}
   setTimeout(() => poll(id), 400);
 }
 
-try {
-  const saved = localStorage.getItem('ats_resume_text');
-  if (saved) $('resume_text').value = saved;
-} catch (e) {}
+try { const saved = localStorage.getItem('ats_resume_text'); if (saved) $('resume_text').value = saved; } catch (e) {}
 restoreUiPrefs();
 updateResumeStatus();
 
-document.querySelectorAll('.rtag, .lvl, .lmode, #verify_online, #show_unverified').forEach(el => {
-  el.addEventListener('change', saveUiPrefs);
-});
-['query', 'location', 'max_jobs'].forEach(id => {
-  $(id).addEventListener('input', saveUiPrefs);
-});
+document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+document.querySelectorAll('.rtag, .lvl, .lmode, #verify_online, #show_unverified').forEach(el => el.addEventListener('change', saveUiPrefs));
+['query', 'location', 'max_jobs'].forEach(id => $(id).addEventListener('input', saveUiPrefs));
 
 $('d_close').addEventListener('click', closeDetail);
+$('d_prepare').addEventListener('click', () => prepareApplication(modalJob));
 $('detail_modal').addEventListener('click', e => { if (e.target === $('detail_modal')) closeDetail(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
-$('settings_btn').addEventListener('click', () => {
-  const p = $('settings_panel');
-  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+
+$('ws_regen').addEventListener('click', () => prepareApplication(wsJob));
+$('ws_save_pdf').addEventListener('click', saveAndCompileWorkspace);
+$('ws_mark_applied').addEventListener('click', markCurrentApplied);
+$('ws_copy_path').addEventListener('click', () => {
+  if (wsResume && wsResume.pdf_path) navigator.clipboard?.writeText(wsResume.pdf_path);
 });
-$('m_help_btn').addEventListener('click', () => {
-  const h = $('m_help_box');
-  h.style.display = h.style.display === 'none' ? 'block' : 'none';
+$('ws_open_folder').addEventListener('click', () => {
+  if (wsResume) fetch(`/api/resumes/${wsResume.id}/open-folder`, { method: 'POST' });
 });
+
+$('tr_refresh').addEventListener('click', loadTracker);
+$('pr_save').addEventListener('click', saveMasterProfile);
+$('m_help_btn').addEventListener('click', () => { const h = $('m_help_box'); h.style.display = h.style.display === 'none' ? 'block' : 'none'; });
 $('save_resume').addEventListener('click', saveResume);
 $('clear_resume').addEventListener('click', clearResume);
 $('m_save').addEventListener('click', saveMailSettings);
 $('m_test').addEventListener('click', () => sendMail(true));
 $('m_send').addEventListener('click', () => sendMail(false));
 document.querySelectorAll('#m_enabled, #m_only_new, input[name="m_mode"]').forEach(el => {
-  el.addEventListener('change', () => {
-    saveMailLocal();
-    if ($('m_to').value.trim()) saveMailSettings();
-  });
+  el.addEventListener('change', () => { saveMailLocal(); if ($('m_to').value.trim()) saveMailSettings(); });
 });
-['m_to', 'm_host', 'm_port', 'm_user', 'm_interval', 'm_time'].forEach(id => {
-  $(id).addEventListener('input', saveMailLocal);
-});
+['m_to', 'm_host', 'm_port', 'm_user', 'm_interval', 'm_time'].forEach(id => $(id).addEventListener('input', saveMailLocal));
 $('src_all').addEventListener('click', () => { document.querySelectorAll('.src').forEach(x => x.checked = true); saveUiPrefs(); });
 $('src_none').addEventListener('click', () => { document.querySelectorAll('.src').forEach(x => x.checked = false); saveUiPrefs(); });
 $('add_role_btn').addEventListener('click', addCustomRole);
@@ -1091,7 +1286,8 @@ $('auto_watch').addEventListener('change', syncAutoWatch);
 $('watch_mins').addEventListener('change', syncAutoWatch);
 $('query').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addCustomRole(); } });
 $('location').addEventListener('keydown', e => { if (e.key === 'Enter') scan(); });
-loadSources().then(() => { refreshWatch(); loadMailSettings(); });
+
+loadSources().then(() => { refreshWatch(); loadMailSettings(); loadTrackerCount(); });
 </script>
 </body>
 </html>

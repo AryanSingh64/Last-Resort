@@ -1,0 +1,66 @@
+% LastResort Master LaTeX Resume Template
+\documentclass[a4paper,10pt]{article}
+\usepackage[top=0.35in,bottom=0.35in,left=0.45in,right=0.45in]{geometry}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage[T1]{fontenc}
+
+\titleformat{\section}{\vspace{-4pt}\raggedright\large\bfseries}{}{0em}{}[\titlerule \vspace{-4pt}]
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+
+\begin{document}
+
+\begin{center}
+    {\Huge \textbf{ {{ personal.name | tex }} }} \\
+    \vspace{2pt}
+    {\normalsize \textbf{ {{ tailored.headline | tex }} }} \\
+    \vspace{2pt}
+    {\small {{ contact_line | tex }} }
+\end{center}
+
+\section{Summary}
+\small{ {{ tailored.summary | tex }} }
+
+\section{Education}
+\begin{itemize}[leftmargin=0.12in,label={},itemsep=2pt,parsep=0pt]
+    \item \small \textbf{ {{ education.college | tex }} } \hfill {{ education.location | tex }} \\
+    \textit{ {{ education.degree | tex }} } -- CGPA: {{ education.cgpa }} \hfill {{ education.start_year }} -- {{ education.graduation_year }}
+\end{itemize}
+
+\section{Technical Skills}
+\small{ {{ tailored.selected_skills | join(', ') | tex }} }
+
+\section{Projects}
+\begin{itemize}[leftmargin=0.12in,label={},itemsep=4pt,parsep=0pt]
+{% for proj in resolved_projects %}
+    \item \small \textbf{ {{ proj.name | tex }} } (\textit{ {{ proj.technologies | join(', ') | tex }} }) \hfill {{ proj.date | tex }}
+    \begin{itemize}[leftmargin=0.18in,topsep=1pt,itemsep=1pt,parsep=0pt]
+    {% for b in proj.bullets %}
+        \item \small {{ b.text | tex }}
+    {% endfor %}
+    \end{itemize}
+{% endfor %}
+\end{itemize}
+
+{% if achievements %}
+\section{Achievements}
+\begin{itemize}[leftmargin=0.15in,topsep=1pt,itemsep=1pt,parsep=0pt]
+{% for a in achievements %}
+    \item \small {{ a | tex }}
+{% endfor %}
+\end{itemize}
+{% endif %}
+
+{% if certifications %}
+\section{Certifications}
+\begin{itemize}[leftmargin=0.15in,topsep=1pt,itemsep=1pt,parsep=0pt]
+{% for c in certifications %}
+    \item \small {{ c | tex }}
+{% endfor %}
+\end{itemize}
+{% endif %}
+
+\end{document}

@@ -77,6 +77,41 @@ def init_db() -> None:
                     PRIMARY KEY (to_email, job_key)
                 )
             """)
+            c.execute("""
+                CREATE TABLE IF NOT EXISTS resumes (
+                    id TEXT PRIMARY KEY,
+                    job_key TEXT NOT NULL,
+                    company TEXT NOT NULL,
+                    title TEXT NOT NULL,
+                    content_json TEXT NOT NULL,
+                    analysis_json TEXT NOT NULL DEFAULT '{}',
+                    tex_path TEXT NOT NULL,
+                    pdf_path TEXT NOT NULL,
+                    folder_path TEXT NOT NULL DEFAULT '',
+                    compiler TEXT NOT NULL DEFAULT 'fpdf2',
+                    version INTEGER NOT NULL DEFAULT 1,
+                    created_at TEXT NOT NULL
+                )
+            """)
+            c.execute("""
+                CREATE TABLE IF NOT EXISTS applications (
+                    id TEXT PRIMARY KEY,
+                    job_key TEXT NOT NULL UNIQUE,
+                    company TEXT NOT NULL,
+                    title TEXT NOT NULL,
+                    location TEXT NOT NULL DEFAULT '',
+                    url TEXT NOT NULL DEFAULT '',
+                    source TEXT NOT NULL DEFAULT '',
+                    jd_text TEXT NOT NULL DEFAULT '',
+                    resume_id TEXT,
+                    pdf_path TEXT NOT NULL DEFAULT '',
+                    status TEXT NOT NULL DEFAULT 'ready',
+                    applied_at TEXT,
+                    notes TEXT NOT NULL DEFAULT '',
+                    recruiter TEXT NOT NULL DEFAULT '',
+                    updated_at TEXT NOT NULL
+                )
+            """)
         _inited = True
 
 
@@ -195,3 +230,127 @@ def _row_to_dict(r: sqlite3.Row) -> dict:
     except Exception:
         d["opts"] = {}
     return d
+
+
+def next_resume_version(job_key: str) -> int:
+    init_db()
+    with _db_lock, _conn() as c:
+        row = c.execute("SELECT MAX(version) AS mv FROM resumes WHERE job_key = ?", (job_key,)).fetchone()
+        return (int(row["mv"]) if row and row["mv"] else 0) + 1
+
+
+def save_resume_record(rec: dict) -> dict:
+    init_db()
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with _db_lock, _conn() as c:
+        c.execute("""
+            INSERT INTO resumes (
+                id, job_key, company, title, content_json, analysis_json,
+                tex_path, pdf_path, folder_path, compiler, version, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                content_json = excluded.content_json,
+                analysis_json = excluded.analysis_json,
+                tex_path = excluded.tex_path,
+                pdf_path = excluded.pdf_path,
+                folder_path = excluded.folder_path,
+                compiler = excluded.compiler,
+                version = excluded.version
+        """, (
+            rec["id"], rec["job_key"], rec["company"], rec["title"],
+            json.dumps(rec["content"]), json.dumps(rec.get("analysis") or {}),
+            rec["tex_path"], rec["pdf_path"], rec.get("folder_path", ""),
+            rec.get("compiler", "fpdf2"), int(rec.get("version") or 1), now,
+        ))
+    return get_resume_record(rec["id"]) or rec
+
+
+def get_resume_record(rid: str) -> dict | None:
+    init_db()
+    with _db_lock, _conn() as c:
+        row = c.execute("SELECT * FROM resumes WHERE id = ?", (rid,)).fetchone()
+        if not row:
+            return None
+        d = dict(row)
+        d["content"] = json.loads(d.pop("content_json", "{}") or "{}")
+        d["analysis"] = json.loads(d.pop("analysis_json", "{}") or "{}")
+        return d
+
+
+def list_resumes(limit: int = 100) -> list[dict]:
+    init_db()
+    with _db_lock, _conn() as c:
+        rows = c.execute("SELECT * FROM resumes ORDER BY created_at DESC LIMIT ?", (limit,)).fetchall()
+        out = []
+        for row in rows:
+            d = dict(row)
+            d["content"] = json.loads(d.pop("content_json", "{}") or "{}")
+            d["analysis"] = json.loads(d.pop("analysis_json", "{}") or "{}")
+            out.append(d)
+        return out
+
+
+def upsert_application(data: dict) -> dict:
+    init_db()
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    job_key = data["job_key"]
+    with _db_lock, _conn() as c:
+        existing = c.execute("SELECT * FROM applications WHERE job_key = ?", (job_key,)).fetchone()
+        aid = existing["id"] if existing else data["id"]
+        status = data.get("status") or (existing["status"] if existing else "ready")
+        applied_at = data.get("applied_at")
+        if status == "applied" and not applied_at:
+            applied_at = (existing["applied_at"] if existing and existing["applied_at"] else now)
+        elif existing and not applied_at:
+            applied_at = existing["applied_at"]
+        c.execute("""
+            INSERT INTO applications (
+                id, job_key, company, title, location, url, source, jd_text,
+                resume_id, pdf_path, status, applied_at, notes, recruiter, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(job_key) DO UPDATE SET
+                resume_id = COALESCE(NULLIF(excluded.resume_id, ''), applications.resume_id),
+                pdf_path = COALESCE(NULLIF(excluded.pdf_path, ''), applications.pdf_path),
+                status = excluded.status,
+                applied_at = COALESCE(excluded.applied_at, applications.applied_at),
+                notes = CASE WHEN excluded.notes != '' THEN excluded.notes ELSE applications.notes END,
+                recruiter = CASE WHEN excluded.recruiter != '' THEN excluded.recruiter ELSE applications.recruiter END,
+                updated_at = excluded.updated_at
+        """, (
+            aid, job_key, data.get("company", ""), data.get("title", ""),
+            data.get("location", ""), data.get("url", ""), data.get("source", ""),
+            data.get("jd_text", "")[:12000], data.get("resume_id") or "",
+            data.get("pdf_path", ""), status, applied_at,
+            data.get("notes", ""), data.get("recruiter", ""), now,
+        ))
+        row = c.execute("SELECT * FROM applications WHERE id = ?", (aid,)).fetchone()
+        return dict(row)
+
+
+def list_applications() -> list[dict]:
+    init_db()
+    with _db_lock, _conn() as c:
+        rows = c.execute("SELECT * FROM applications ORDER BY updated_at DESC").fetchall()
+        return [dict(r) for r in rows]
+
+
+def update_application(aid: str, patch: dict) -> dict | None:
+    init_db()
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with _db_lock, _conn() as c:
+        existing = c.execute("SELECT * FROM applications WHERE id = ?", (aid,)).fetchone()
+        if not existing:
+            return None
+        status = patch.get("status", existing["status"])
+        applied_at = existing["applied_at"]
+        if status == "applied" and not applied_at:
+            applied_at = now
+        notes = patch.get("notes", existing["notes"])
+        recruiter = patch.get("recruiter", existing["recruiter"])
+        c.execute(
+            "UPDATE applications SET status = ?, applied_at = ?, notes = ?, recruiter = ?, updated_at = ? WHERE id = ?",
+            (status, applied_at, notes, recruiter, now, aid),
+        )
+        row = c.execute("SELECT * FROM applications WHERE id = ?", (aid,)).fetchone()
+        return dict(row)
+
